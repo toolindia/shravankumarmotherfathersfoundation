@@ -8,17 +8,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #8B1A1A;
-            --secondary-color: #142B4D;
-            --accent-color: #C58B2A;
+            --primary-color: #7A1515;
+            --secondary-color: #10243E;
+            --accent-color: #B87D24;
+            --bg-cream: #FBF9F5;
+        }
+        * {
+            box-sizing: border-box;
         }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #F8F5F0;
+            background-color: var(--bg-cream);
             color: #1E293B;
+            margin: 0;
         }
         .font-serif-heading {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: 'Cormorant Garamond', Georgia, serif;
         }
         .bg-primary { background-color: var(--primary-color); }
         .text-primary { color: var(--primary-color); }
@@ -26,41 +31,58 @@
         .bg-secondary { background-color: var(--secondary-color); }
         .text-secondary { color: var(--secondary-color); }
 
-        /* Custom Toast Notification */
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+        body { top: 0px !important; }
+        .goog-logo-link, .goog-te-gadget span { display: none !important; }
+        .goog-te-gadget { color: transparent !important; font-size: 0 !important; }
+        .goog-te-combo {
+            background-color: #1E293B !important;
+            color: #F8FAFC !important;
+            border: 1px solid #334155 !important;
+            border-radius: 8px !important;
+            padding: 4px 8px !important;
+            font-size: 12px !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            outline: none !important;
+            cursor: pointer !important;
+        }
+
         #toastContainer {
             position: fixed;
-            top: 20px;
-            right: 20px;
+            bottom: 24px;
+            right: 24px;
             z-index: 9999;
             display: flex;
             flex-direction: column;
             gap: 10px;
             max-width: 360px;
-            width: calc(100% - 40px);
+            width: calc(100% - 48px);
         }
         .toast-item {
             animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         @keyframes slideIn {
-            from { opacity: 0; transform: translateX(30px); }
-            to { opacity: 1; transform: translateX(0); }
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased">
 
-    <!-- On-Screen Notification Container -->
     <div id="toastContainer"></div>
 
     <!-- Language Translator Bar -->
-    <div class="bg-[#111827] text-stone-200 border-b border-stone-800 py-2 px-4 text-xs">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <span class="font-medium tracking-wide text-stone-400 uppercase">Foundation Management Portal</span>
+    <div class="bg-[#0F172A] text-stone-300 border-b border-stone-800 px-4 py-2">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
-                <span class="text-stone-400">Language:</span>
-                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition">English</button>
-                <button onclick="setLanguage('hi')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition">Hindi</button>
-                <div id="google_translate_element" class="inline-block"></div>
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="tracking-widest uppercase font-semibold text-stone-300">Foundation Management Portal</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-stone-400 hidden sm:inline">Language:</span>
+                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white font-semibold transition">English</button>
+                <button onclick="setLanguage('hi')" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white font-semibold transition">Hindi</button>
+                <div id="google_translate_element" class="inline-flex items-center"></div>
             </div>
         </div>
     </div>
@@ -82,7 +104,7 @@
                 <div>
                     <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Enter Security PIN</label>
                     <input type="password" id="pinInput" required placeholder="••••"
-                           class="w-full px-4 py-3 text-center text-xl tracking-[0.5em] font-bold bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                           class="w-full px-4 py-3 text-center text-xl tracking-[0.5em] font-bold bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7A1515]">
                 </div>
                 <button type="submit" id="loginBtn"
                         class="w-full py-3.5 bg-primary text-white text-sm font-bold rounded-xl hover:opacity-95 transition shadow-md flex items-center justify-center gap-2">
@@ -93,10 +115,9 @@
         </div>
     </main>
 
-    <!-- ADMIN DASHBOARD (Hidden until authenticated) -->
+    <!-- ADMIN DASHBOARD -->
     <main id="dashboardSection" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         
-        <!-- Top Header -->
         <div class="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full">Authorized Workspace</span>
@@ -113,7 +134,6 @@
             </div>
         </div>
 
-        <!-- Navigation Tabs -->
         <div class="flex flex-wrap gap-2 border-b border-stone-200 pb-3">
             <button onclick="switchTab('moments')" id="tab-moments" class="tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-secondary text-white transition">
                 Precious Moments (Photos)
@@ -125,7 +145,7 @@
                 Supporter Inquiries
             </button>
             <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 transition">
-                Appearance & Security Settings
+                Appearance &amp; Security Settings
             </button>
         </div>
 
@@ -149,16 +169,16 @@
                         <div>
                             <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Heartfelt Caption (Optional)</label>
                             <input type="text" id="momentCaption" placeholder="Example: Morning health checkup and warm meal distribution for our elders"
-                                   class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#142B4D]">
+                                   class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#10243E]">
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Service Category</label>
-                            <select id="momentCategory" class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#142B4D]">
-                                <option value="Elder Care & Shelter">Elder Care & Shelter</option>
-                                <option value="Medical & Health Camp">Medical & Health Camp</option>
-                                <option value="Food & Nutrition Seva">Food & Nutrition Seva</option>
-                                <option value="Youth & Values Workshop">Youth & Values Workshop</option>
-                                <option value="Spiritual & Satsang">Spiritual & Satsang</option>
+                            <select id="momentCategory" class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#10243E]">
+                                <option value="Elder Care & Shelter">Elder Care &amp; Shelter</option>
+                                <option value="Medical & Health Camp">Medical &amp; Health Camp</option>
+                                <option value="Food & Nutrition Seva">Food &amp; Nutrition Seva</option>
+                                <option value="Youth & Values Workshop">Youth &amp; Values Workshop</option>
+                                <option value="Spiritual & Satsang">Spiritual &amp; Satsang</option>
                             </select>
                         </div>
                         <button onclick="uploadMoments()" id="uploadMomentBtn"
@@ -169,16 +189,13 @@
                 </div>
             </div>
 
-            <!-- Existing Moments List -->
             <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm">
                 <h3 class="font-serif-heading text-2xl font-bold text-secondary mb-4">Published Moments Archive</h3>
-                <div id="adminMomentsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-                    <!-- Populated via JS -->
-                </div>
+                <div id="adminMomentsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
             </div>
         </section>
 
-        <!-- TAB 2: STORIES OF SERVICE (ARTICLES) -->
+        <!-- TAB 2: STORIES OF SERVICE -->
         <section id="panel-articles" class="hidden space-y-8">
             <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm">
                 <h2 class="font-serif-heading text-2xl font-bold text-secondary mb-1">Write a Story of Service</h2>
@@ -189,12 +206,12 @@
                         <div>
                             <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Story Headline *</label>
                             <input type="text" id="artTitle" required placeholder="Enter a meaningful title"
-                                   class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#142B4D]">
+                                   class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#10243E]">
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Short Summary / Subtitle</label>
                             <input type="text" id="artSubtitle" placeholder="Brief introduction to the story"
-                                   class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#142B4D]">
+                                   class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#10243E]">
                         </div>
                     </div>
 
@@ -207,14 +224,14 @@
                         <div>
                             <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Author / Desk Name</label>
                             <input type="text" id="artAuthor" value="Foundation Care Desk"
-                                   class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#142B4D]">
+                                   class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#10243E]">
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Full Story Content *</label>
                         <textarea id="artContent" rows="5" required placeholder="Share the complete story, impact, and message for readers..."
-                                  class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#142B4D]"></textarea>
+                                  class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#10243E]"></textarea>
                     </div>
 
                     <button type="submit" id="publishArtBtn"
@@ -224,49 +241,42 @@
                 </form>
             </div>
 
-            <!-- Existing Articles List -->
             <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm">
                 <h3 class="font-serif-heading text-2xl font-bold text-secondary mb-4">Published Stories</h3>
-                <div id="adminArticlesList" class="space-y-4">
-                    <!-- Populated via JS -->
-                </div>
+                <div id="adminArticlesList" class="space-y-4"></div>
             </div>
         </section>
 
         <!-- TAB 3: SUPPORTER INQUIRIES -->
         <section id="panel-inquiries" class="hidden space-y-6">
             <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
-                    <div>
-                        <h2 class="font-serif-heading text-2xl font-bold text-secondary">Supporter & Care Inquiries</h2>
-                        <p class="text-xs text-stone-500">Review donation confirmations, celebration bookings, volunteer requests, and elder assistance calls.</p>
-                    </div>
+                <div class="mb-6">
+                    <h2 class="font-serif-heading text-2xl font-bold text-secondary">Supporter &amp; Care Inquiries</h2>
+                    <p class="text-xs text-stone-500">Review donation confirmations, celebration bookings, volunteer requests, and elder assistance calls.</p>
                 </div>
-                <div id="inquiriesContainer" class="space-y-4">
-                    <!-- Populated via JS -->
-                </div>
+                <div id="inquiriesContainer" class="space-y-4"></div>
             </div>
         </section>
 
         <!-- TAB 4: SYSTEM SETTINGS -->
         <section id="panel-settings" class="hidden">
             <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm max-w-3xl">
-                <h2 class="font-serif-heading text-2xl font-bold text-secondary mb-1">Appearance & Security Settings</h2>
+                <h2 class="font-serif-heading text-2xl font-bold text-secondary mb-1">Appearance &amp; Security Settings</h2>
                 <p class="text-xs text-stone-500 mb-6">Customize the color palette across all foundation pages and update your security PIN.</p>
 
                 <form onsubmit="saveSystemSettings(event)" class="space-y-6">
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div class="p-4 border border-stone-200 rounded-2xl bg-stone-50">
                             <label class="block text-xs font-bold uppercase text-stone-600 mb-2">Primary Theme Color</label>
-                            <input type="color" id="setPrimaryColor" value="#8B1A1A" class="w-full h-10 rounded cursor-pointer border-0">
+                            <input type="color" id="setPrimaryColor" value="#7A1515" class="w-full h-10 rounded cursor-pointer border-0">
                         </div>
                         <div class="p-4 border border-stone-200 rounded-2xl bg-stone-50">
                             <label class="block text-xs font-bold uppercase text-stone-600 mb-2">Secondary Theme Color</label>
-                            <input type="color" id="setSecondaryColor" value="#142B4D" class="w-full h-10 rounded cursor-pointer border-0">
+                            <input type="color" id="setSecondaryColor" value="#10243E" class="w-full h-10 rounded cursor-pointer border-0">
                         </div>
                         <div class="p-4 border border-stone-200 rounded-2xl bg-stone-50">
                             <label class="block text-xs font-bold uppercase text-stone-600 mb-2">Accent Gold Color</label>
-                            <input type="color" id="setAccentColor" value="#C58B2A" class="w-full h-10 rounded cursor-pointer border-0">
+                            <input type="color" id="setAccentColor" value="#B87D24" class="w-full h-10 rounded cursor-pointer border-0">
                         </div>
                     </div>
 
@@ -280,7 +290,7 @@
                             <input type="url" id="setGalleryUrl" class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">About & Connect Page Web Link</label>
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">About &amp; Connect Page Web Link</label>
                             <input type="url" id="setAboutUrl" class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl">
                         </div>
                         <div>
@@ -299,7 +309,7 @@
 
     </main>
 
-    <!-- EDIT MODAL FOR MOMENTS & ARTICLES -->
+    <!-- EDIT MODAL -->
     <div id="editModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b border-stone-200 pb-3">
@@ -310,11 +320,11 @@
         </div>
     </div>
 
-    <!-- CONFIRM DELETE MODAL (Replaces Browser Confirm Dialog) -->
+    <!-- CONFIRM DELETE MODAL -->
     <div id="confirmModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
             <h3 class="font-serif-heading text-2xl font-bold text-secondary">Confirm Removal</h3>
-            <p id="confirmModalText" class="text-xs sm:text-sm text-stone-600">Are you sure you want to permanently remove this record?</p>
+            <p class="text-xs sm:text-sm text-stone-600">Are you sure you want to permanently remove this record?</p>
             <div class="flex gap-3 pt-2">
                 <button onclick="closeConfirmModal()" class="w-1/2 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">Cancel</button>
                 <button id="confirmActionBtn" class="w-1/2 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">Yes, Remove</button>
@@ -323,34 +333,34 @@
     </div>
 
     <!-- DARK UNIFIED FOOTER -->
-    <footer class="bg-[#111827] text-stone-300 border-t border-stone-800 mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-stone-800 pb-8">
+    <footer class="bg-[#0F172A] text-stone-300 border-t border-stone-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 border-b border-stone-800 pb-10">
                 <div class="space-y-3">
-                    <h3 class="font-serif-heading text-2xl font-bold text-white">Shravan Kumar Mother Father's Care Foundation</h3>
+                    <h3 class="font-serif-heading text-2xl sm:text-3xl font-bold text-white">Shravan Kumar Mother Father's Care Foundation</h3>
                     <p class="text-xs text-stone-400 leading-relaxed">
-                        Inspired by the timeless devotion of Shravan Kumar. Dedicated to serving neglected elderly parents, nurturing moral values in youth, and building a compassionate society.
+                        Inspired by the timeless devotion of Shravan Kumar. Dedicated to providing shelter, healthcare, and dignity to neglected elderly parents while nurturing moral values in youth.
                     </p>
                 </div>
-                <div class="space-y-3">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Direct Bank Contribution</h4>
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-amber-400">Direct Bank Contribution</h4>
                     <p class="text-xs text-stone-300">Account Name: <strong class="text-white">SHRAVAN KUMAR MOTHER FATHER'S CARE FOUNDATION</strong></p>
-                    <p class="text-xs text-stone-300">Bank: <strong class="text-white">The Karur Vysya Bank Limited</strong></p>
+                    <p class="text-xs text-stone-300">Bank: <strong class="text-white">The Karur Vysya Bank Limited (New Delhi)</strong></p>
                     <p class="text-xs text-stone-300">A/c No.: <strong class="text-white font-mono">4102054000002331</strong> | IFSC: <strong class="text-white font-mono">KVBL0004102</strong></p>
                     <p class="text-xs text-stone-300">UPI ID: <strong class="text-amber-300 font-mono">mswstatic.1450091826008008@kvbupi</strong></p>
                 </div>
-                <div class="space-y-3">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Quick Navigation</h4>
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-amber-400">Foundation Pages</h4>
                     <ul class="space-y-2 text-xs">
-                        <li><a id="footerHomeLink" href="https://sites.google.com/view/shravan-kumar-foundation/home" target="_top" class="hover:text-white transition">Home & Objectives</a></li>
-                        <li><a id="footerAboutLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_top" class="hover:text-white transition">Our Story, Impact & Inquiry Form</a></li>
-                        <li><a id="footerMomentsLink" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_top" class="hover:text-white transition">Precious Moments & Service Stories</a></li>
+                        <li><a id="footerHomeLink" href="https://sites.google.com/view/shravan-kumar-foundation/home" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Home &amp; Ten Pillars of Seva</a></li>
+                        <li><a id="footerAboutLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Our Story, Impact &amp; Inquiry Form</a></li>
+                        <li><a id="footerMomentsLink" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Precious Moments &amp; Service Stories</a></li>
                     </ul>
                 </div>
             </div>
             <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-stone-500">
                 <p>Shravan Kumar Mother Father's Care Foundation (Mata Pita Sevarth Foundation). All Rights Reserved.</p>
-                <p>Service is our resolve, respect is our mission.</p>
+                <p class="text-stone-400">Service is our resolve, respect is our mission.</p>
             </div>
         </div>
     </footer>
@@ -369,14 +379,13 @@
                 select.value = langCode;
                 select.dispatchEvent(new Event('change'));
             } else {
-                showNotification("Translation service is initializing. Please select from the dropdown.", "info");
+                showNotification("Language selector is ready. Choose your preferred language from the dropdown.", "info");
             }
         }
     </script>
     <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
     <script>
-        // REPLACE WITH YOUR DEPLOYED WEB APP URL
         const API_URL = "https://script.google.com/macros/s/AKfycbxiKJymtVR4POrAB1g5knvjchQtwHDD_2De9O1yEfWwo6BPs1WEg3rb2WGeBnhjQmerSg/exec";
 
         let adminPin = sessionStorage.getItem("sk_admin_pin") || "";
