@@ -8,18 +8,23 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #8B1A1A;
-            --secondary-color: #142B4D;
-            --accent-color: #C58B2A;
+            --primary-color: #7A1515;
+            --secondary-color: #10243E;
+            --accent-color: #B87D24;
+            --bg-cream: #FBF9F5;
+        }
+        * {
+            box-sizing: border-box;
         }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #FAF7F2;
+            background-color: var(--bg-cream);
             color: #1E293B;
+            margin: 0;
             overflow-x: hidden;
         }
-        .font-serif-heading {
-            font-family: 'Cormorant Garamond', serif;
+        .font-serif-display {
+            font-family: 'Cormorant Garamond', Georgia, serif;
         }
         .bg-primary { background-color: var(--primary-color); }
         .text-primary { color: var(--primary-color); }
@@ -37,34 +42,53 @@
         }
         .moment-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 14px 28px -8px rgba(20, 43, 77, 0.14);
+            box-shadow: 0 14px 28px -8px rgba(16, 36, 62, 0.14);
+        }
+
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+        body { top: 0px !important; }
+        .goog-logo-link, .goog-te-gadget span { display: none !important; }
+        .goog-te-gadget { color: transparent !important; font-size: 0 !important; }
+        .goog-te-combo {
+            background-color: #1E293B !important;
+            color: #F8FAFC !important;
+            border: 1px solid #334155 !important;
+            border-radius: 8px !important;
+            padding: 4px 8px !important;
+            font-size: 12px !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            outline: none !important;
+            cursor: pointer !important;
         }
     </style>
 </head>
 <body class="antialiased selection:bg-amber-100 selection:text-red-950">
 
     <!-- Top Language & Heritage Bar -->
-    <div class="bg-[#111827] text-stone-200 border-b border-stone-800 py-2 px-4 text-xs">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <span class="font-medium tracking-wide text-amber-300/90 uppercase">Mata Pita Sevarth Foundation</span>
+    <div class="bg-[#0F172A] text-stone-300 border-b border-stone-800 px-4 py-2">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
-                <span class="text-stone-400">Read in:</span>
-                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition">English</button>
-                <button onclick="setLanguage('hi')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition">Hindi</button>
-                <div id="google_translate_element" class="inline-block"></div>
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="tracking-widest uppercase font-semibold text-stone-300">Mata Pita Sevarth Foundation</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-stone-400 hidden sm:inline">Language:</span>
+                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white font-semibold transition">English</button>
+                <button onclick="setLanguage('hi')" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white font-semibold transition">Hindi</button>
+                <div id="google_translate_element" class="inline-flex items-center"></div>
             </div>
         </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
 
-        <!-- Pure Public Header (Zero Admin Elements Exposed) -->
+        <!-- Pure Public Header -->
         <header class="bg-white border border-amber-200/80 rounded-3xl p-6 sm:p-10 shadow-sm text-center space-y-3">
             <span class="inline-block bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold uppercase px-4 py-1.5 rounded-full tracking-widest">
-                Chronicles of Compassion & Seva
+                Chronicles of Compassion &amp; Seva
             </span>
-            <h1 class="font-serif-heading text-4xl sm:text-6xl font-bold text-primary tracking-tight">
-                Precious Moments & Service Stories
+            <h1 class="font-serif-display text-4xl sm:text-6xl font-bold text-primary tracking-tight">
+                Precious Moments &amp; Service Stories
             </h1>
             <p class="text-xs sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
                 Every photograph and story here captures real smiles, healing care, and the shared warmth of our community standing beside elderly parents and children.
@@ -127,34 +151,34 @@
     </div>
 
     <!-- DARK UNIFIED FOOTER -->
-    <footer class="bg-[#111827] text-stone-300 border-t border-stone-800 mt-14">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-stone-800 pb-8">
+    <footer class="bg-[#0F172A] text-stone-300 border-t border-stone-800 mt-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 border-b border-stone-800 pb-10">
                 <div class="space-y-3">
-                    <h3 class="font-serif-heading text-2xl font-bold text-white">Shravan Kumar Mother Father's Care Foundation</h3>
+                    <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-white">Shravan Kumar Mother Father's Care Foundation</h3>
                     <p class="text-xs text-stone-400 leading-relaxed">
-                        Inspired by the timeless devotion of Shravan Kumar. Dedicated to serving neglected elderly parents, nurturing moral values in youth, and building a compassionate society.
+                        Inspired by the timeless devotion of Shravan Kumar. Dedicated to providing shelter, healthcare, and dignity to neglected elderly parents while nurturing moral values in youth.
                     </p>
                 </div>
-                <div class="space-y-3">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Direct Bank Contribution</h4>
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-amber-400">Direct Bank Contribution</h4>
                     <p class="text-xs text-stone-300">Account Name: <strong class="text-white">SHRAVAN KUMAR MOTHER FATHER'S CARE FOUNDATION</strong></p>
-                    <p class="text-xs text-stone-300">Bank: <strong class="text-white">The Karur Vysya Bank Limited</strong></p>
+                    <p class="text-xs text-stone-300">Bank: <strong class="text-white">The Karur Vysya Bank Limited (New Delhi)</strong></p>
                     <p class="text-xs text-stone-300">A/c No.: <strong class="text-white font-mono">4102054000002331</strong> | IFSC: <strong class="text-white font-mono">KVBL0004102</strong></p>
                     <p class="text-xs text-stone-300">UPI ID: <strong class="text-amber-300 font-mono">mswstatic.1450091826008008@kvbupi</strong></p>
                 </div>
-                <div class="space-y-3">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Quick Navigation</h4>
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-amber-400">Foundation Pages</h4>
                     <ul class="space-y-2 text-xs">
-                        <li><a id="footerHomeLink" href="https://sites.google.com/view/shravan-kumar-foundation/home" target="_top" class="hover:text-white transition">Home & Objectives</a></li>
-                        <li><a id="footerAboutLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_top" class="hover:text-white transition">Our Story, Impact & Inquiry Form</a></li>
-                        <li><a id="footerMomentsLink" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_top" class="hover:text-white transition">Precious Moments & Service Stories</a></li>
+                        <li><a id="footerHomeLink" href="https://sites.google.com/view/shravan-kumar-foundation/home" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Home &amp; Ten Pillars of Seva</a></li>
+                        <li><a id="footerAboutLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Our Story, Impact &amp; Inquiry Form</a></li>
+                        <li><a id="footerMomentsLink" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Precious Moments &amp; Service Stories</a></li>
                     </ul>
                 </div>
             </div>
             <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-stone-500">
                 <p>Shravan Kumar Mother Father's Care Foundation (Mata Pita Sevarth Foundation). All Rights Reserved.</p>
-                <p>Service is our resolve, respect is our mission.</p>
+                <p class="text-stone-400">Service is our resolve, respect is our mission.</p>
             </div>
         </div>
     </footer>
@@ -275,7 +299,7 @@
                                 <span>By ${art.author}</span>
                                 <span>${art.timestamp}</span>
                             </div>
-                            <h3 class="font-serif-heading text-2xl sm:text-3xl font-bold text-secondary leading-snug">${art.title}</h3>
+                            <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-secondary leading-snug">${art.title}</h3>
                             ${art.subtitle ? `<p class="text-xs font-semibold text-primary">${art.subtitle}</p>` : ""}
                             <p class="text-xs sm:text-sm text-stone-600 line-clamp-3 leading-relaxed">${art.content}</p>
                         </div>
@@ -329,7 +353,7 @@
             const art = storiesList[idx];
             document.getElementById("articleModalContent").innerHTML = `
                 <span class="text-xs font-bold uppercase tracking-wider text-primary">${art.timestamp} • By ${art.author}</span>
-                <h2 class="font-serif-heading text-3xl sm:text-4xl font-bold text-secondary leading-tight">${art.title}</h2>
+                <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-secondary leading-tight">${art.title}</h2>
                 ${art.subtitle ? `<p class="text-sm font-semibold text-stone-500">${art.subtitle}</p>` : ""}
                 ${art.imageData ? `<img src="${art.imageData}" alt="${art.title}" class="w-full max-h-96 object-cover rounded-2xl">` : ""}
                 <div class="text-sm sm:text-base text-stone-700 leading-relaxed whitespace-pre-line pt-2">${art.content}</div>
