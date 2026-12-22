@@ -4,298 +4,556 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - Shravan Kumar Mother Father's Care Foundation</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary-color: #8B1A1A;
+            --secondary-color: #142B4D;
+            --accent-color: #C58B2A;
+        }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #FAF7F2;
+            color: #1E293B;
+            overflow-x: hidden;
         }
-        .icon-bounce {
-            transition: transform 0.25s ease-in-out;
+        .font-serif-heading {
+            font-family: 'Cormorant Garamond', serif;
         }
-        .objective-card:hover .icon-bounce {
-            transform: scale(1.15);
+        .bg-primary { background-color: var(--primary-color); }
+        .text-primary { color: var(--primary-color); }
+        .border-primary { border-color: var(--primary-color); }
+        .bg-secondary { background-color: var(--secondary-color); }
+        .text-secondary { color: var(--secondary-color); }
+
+        /* Scroll Reveal Motion Graphics */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Ambient Float */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+
+        /* Objective Accordion Smooth Expand */
+        .objective-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+            opacity: 0;
+        }
+        .objective-card.open .objective-details {
+            max-height: 400px;
+            opacity: 1;
+        }
+        .objective-card.open .chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Custom Toast Notification */
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 350px;
+            width: calc(100% - 40px);
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-rose-100 selection:text-red-900">
+<body class="antialiased selection:bg-amber-100 selection:text-red-950">
 
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+    <!-- On-Screen Notification Container -->
+    <div id="toastContainer"></div>
 
-        <!-- Header / Banner Title (Pure Typography, No GIF or Image Logo) -->
-        <header class="text-center bg-white border border-amber-200/80 rounded-3xl p-6 sm:p-10 shadow-sm relative overflow-hidden">
-            <div class="inline-block bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-bold uppercase px-4 py-1.5 rounded-full tracking-wider mb-3">
-                Mata Pita Sevarth Foundation
+    <!-- Top Language & Heritage Bar -->
+    <div class="bg-[#111827] text-stone-200 border-b border-stone-800 py-2 px-4 text-xs">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <span class="font-medium tracking-wide text-amber-300/90 uppercase">Mata Pita Sevarth Foundation</span>
+            <div class="flex items-center gap-2">
+                <span class="text-stone-400">Read in:</span>
+                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition">English</button>
+                <button onclick="setLanguage('hi')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition">Hindi</button>
+                <div id="google_translate_element" class="inline-block"></div>
             </div>
-            
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-[#A01515] tracking-tight leading-tight uppercase">
-                SHRAVAN KUMAR
-            </h1>
-            <h2 class="text-xl sm:text-3xl font-extrabold text-[#1B365D] tracking-wide mt-1 uppercase">
-                Mother Father's Care Foundation
-            </h2>
+        </div>
+    </div>
 
-            <div class="mt-4 flex items-center justify-center gap-2">
-                <span class="h-0.5 w-12 bg-amber-400"></span>
-                <span class="text-amber-600 text-sm">✦ ✦ ✦</span>
-                <span class="h-0.5 w-12 bg-amber-400"></span>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-14">
+
+        <!-- 1. HERO & TOP DONATION APPEAL SECTION -->
+        <header class="reveal-up bg-white border border-amber-200/80 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm relative overflow-hidden">
+            <div class="text-center max-w-4xl mx-auto space-y-3">
+                <span class="inline-block bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold uppercase px-4 py-1.5 rounded-full tracking-widest">
+                    Inspired by the Timeless Devotion of Shravan Kumar
+                </span>
+                <h1 class="font-serif-heading text-4xl sm:text-6xl lg:text-7xl font-bold text-primary tracking-tight leading-none uppercase">
+                    SHRAVAN KUMAR
+                </h1>
+                <h2 class="text-lg sm:text-2xl lg:text-3xl font-extrabold text-secondary tracking-wide uppercase">
+                    Mother Father's Care Foundation
+                </h2>
+                <p class="text-xs sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed pt-1">
+                    A dedicated humanitarian initiative committed to sheltering abandoned parents, providing life-saving healthcare to senior citizens, and restoring the sacred bond of family respect.
+                </p>
             </div>
 
-            <!-- Header Badge -->
-            <div class="mt-5 inline-block bg-gradient-to-r from-[#941313] via-[#800020] to-[#941313] text-amber-100 px-6 sm:px-10 py-2.5 rounded-full shadow-sm">
-                <span class="text-sm sm:text-lg font-bold tracking-wider uppercase">Our Main Objectives</span>
+            <!-- TOP DONATION CARD (Direct Bank & UPI QR) -->
+            <div class="mt-8 pt-8 border-t border-stone-200 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                
+                <!-- Left: Bank Account Details -->
+                <div class="lg:col-span-7 bg-[#FAF7F2] border border-amber-200/90 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between border-b border-amber-200/70 pb-3">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Support Our Elders Today</span>
+                            <h3 class="font-serif-heading text-2xl font-bold text-secondary">Direct Bank Transfer Details</h3>
+                        </div>
+                        <span class="text-xs font-bold bg-emerald-100 text-emerald-900 px-3 py-1 rounded-full">Verified Account</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="bg-white p-3 rounded-xl border border-stone-200">
+                            <span class="text-[11px] text-stone-500 block uppercase font-semibold">Account Holder Name</span>
+                            <strong class="text-stone-900 font-bold">SHRAVAN KUMAR MOTHER FATHER'S CARE FOUNDATION</strong>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-stone-200">
+                            <span class="text-[11px] text-stone-500 block uppercase font-semibold">Bank & Branch</span>
+                            <strong class="text-stone-900 font-bold">The Karur Vysya Bank Limited</strong>
+                            <span class="text-[11px] text-stone-500 block">Lawrence Road, Kanhaiya Nagar, New Delhi - 110035</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-stone-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-[11px] text-stone-500 block uppercase font-semibold">Account Number</span>
+                                <strong class="text-primary font-mono text-sm sm:text-base font-extrabold">4102054000002331</strong>
+                            </div>
+                            <button onclick="copyText('4102054000002331', 'Account Number')" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-700 transition">
+                                Copy
+                            </button>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-stone-200 flex items-center justify-between">
+                            <div>
+                                <span class="text-[11px] text-stone-500 block uppercase font-semibold">IFSC Code</span>
+                                <strong class="text-secondary font-mono text-sm sm:text-base font-extrabold">KVBL0004102</strong>
+                            </div>
+                            <button onclick="copyText('KVBL0004102', 'IFSC Code')" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-700 transition">
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border border-stone-200 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] text-stone-500 block uppercase font-semibold">Official BHIM UPI ID</span>
+                            <strong class="text-stone-900 font-mono text-xs sm:text-sm font-bold">mswstatic.1450091826008008@kvbupi</strong>
+                        </div>
+                        <button onclick="copyText('mswstatic.1450091826008008@kvbupi', 'UPI ID')" class="px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-bold hover:opacity-90 transition">
+                            Copy UPI ID
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Scannable QR Code (Generated Dynamically from Official UPI String) -->
+                <div class="lg:col-span-5 bg-secondary text-white rounded-2xl p-6 text-center flex flex-col items-center justify-center space-y-3 shadow-md">
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-amber-300">Instant Scan & Contribute</span>
+                    <div class="bg-white p-3 rounded-2xl shadow-lg animate-float">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi%3A%2F%2Fpay%3Fpa%3Dmswstatic.1450091826008008%40kvbupi%26pn%3DShravan%2520Kumar%2520Mother%2520Fathers%2520Care%2520Foundation%26cu%3DINR" 
+                             alt="Official Karur Vysya Bank UPI QR Code" 
+                             class="w-40 h-40 sm:w-44 sm:h-44 object-contain">
+                    </div>
+                    <p class="text-xs text-stone-200 max-w-xs leading-relaxed">
+                        Scan with any UPI application (BHIM, Google Pay, PhonePe, Paytm) to directly support food, shelter, and medicines for elderly parents.
+                    </p>
+                </div>
+
             </div>
         </header>
 
-        <!-- 10 Main Objectives List (Colorful Design with Graphic Illustrations) -->
-        <section class="space-y-3 sm:space-y-4">
-            
-            <!-- Objective 1 -->
-            <div class="objective-card bg-white rounded-2xl border-2 border-blue-100 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex items-center gap-3 sm:gap-5">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#1A4E9C] text-white flex items-center justify-center font-black text-lg sm:text-xl flex-shrink-0 shadow-sm">
-                    1
-                </div>
-                <div class="flex-grow">
-                    <p class="text-sm sm:text-base md:text-lg font-bold text-slate-900 leading-snug">
-                        To provide medical facilities for elderly parents.
-                    </p>
-                </div>
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center icon-bounce">
-                    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" alt="Medical facilities" class="w-8 h-8 object-contain">
-                </div>
+        <!-- 2. INTERACTIVE 10 MAIN OBJECTIVES (Click any card to read detailed mission) -->
+        <section class="reveal-up space-y-6">
+            <div class="text-center space-y-2">
+                <span class="text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-4 py-1.5 rounded-full">Click Any Pillar to Explore in Detail</span>
+                <h2 class="font-serif-heading text-3xl sm:text-5xl font-bold text-secondary">Our Ten Pillars of Service</h2>
+                <p class="text-xs sm:text-sm text-stone-600 max-w-2xl mx-auto">
+                    Every objective represents a solemn promise to protect vulnerable parents, guide young minds, and strengthen human compassion.
+                </p>
             </div>
 
-            <!-- Objective 2 -->
-            <div class="objective-card bg-white rounded-2xl border-2 border-emerald-100 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex items-center gap-3 sm:gap-5">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#187A44] text-white flex items-center justify-center font-black text-lg sm:text-xl flex-shrink-0 shadow-sm">
-                    2
-                </div>
-                <div class="flex-grow">
-                    <p class="text-sm sm:text-base md:text-lg font-bold text-slate-900 leading-snug">
-                        To organize help camps from time to time.
-                    </p>
-                </div>
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center icon-bounce">
-                    <img src="https://cdn-icons-png.flaticon.com/512/3233/3233483.png" alt="Help Camp" class="w-8 h-8 object-contain">
-                </div>
+            <div id="objectivesContainer" class="space-y-3.5">
+                <!-- Populated cleanly via JS with rich expandable descriptions -->
             </div>
-
-            <!-- Objective 3 -->
-            <div class="objective-card bg-white rounded-2xl border-2 border-rose-100 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex items-center gap-3 sm:gap-5">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#D11559] text-white flex items-center justify-center font-black text-lg sm:text-xl flex-shrink-0 shadow-sm">
-                    3
-                </div>
-                <div class="flex-grow">
-                    <p class="text-sm sm:text-base md:text-lg font-bold text-slate-900 leading-snug">
-                        To free children and adults from the addiction of drugs.
-                    </p>
-                </div>
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center icon-bounce">
-                    <img src="https://cdn-icons-png.flaticon.com/512/3938/3938634.png" alt="De-addiction" class="w-8 h-8 object-contain">
-                </div>
-            </div>
-
-            <!-- Objective 4 -->
-            <div class="objective-card bg-white rounded-2xl border-2 border-orange-100 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex items-center gap-3 sm:gap-5">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#EA6A00] text-white flex items-center justify-center font-black text-lg sm:text-xl flex-shrink-0 shadow-sm">
-                    4
-                </div>
-                <div class="flex-grow">
-                    <p class="text-sm sm:text-base md:text-lg font-bold text-slate-900 leading-snug">
-                        To provide food, shelter and medicines to elderly parents who are neglected and have no one to care for them.
-                    </p>
-                </div>
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center icon-bounce">
-                    <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Food and Shelter" class="w-8 h-8 object-contain">
-                </div>
-            </div>
-
-            <!-- Objective 5 -->
-            <div class="objective-card bg-white rounded-2xl border-2 border-purple-100 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex items-center gap-3 sm:gap-5">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#75268A] text-white flex items-center justify-center font-black text-lg sm:text-xl flex-shrink-0 shadow-sm">
-                    5
-                </div>
-                <div class="flex-grow">
-                    <p class="text-sm sm:text-base md:text-lg font-bold text-slate-900 leading-snug">
-                        To organize programs for the entertainment and happiness of our senior citizens.
-                    </p>
-                </div>
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center icon-bounce">
-                    <img src="https://cdn-icons-png.flaticon.com/512/2919/2919600.png" alt="Happiness Programs" class="w-8 h-8 object-contain">
-                </div>
-            </div>
-
-            <!-- Objective 6 -->
-            <div class="objective-card bg-white rounded-2xl border-2 border-teal-100 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex items-center gap-3 sm:gap-5">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#0D878F] text-white flex items-center justify-center font-black text-lg sm:text-xl flex-shrink-0 shadow-sm">
-                    6
-                </div>
-                <div class="flex-grow">
-                    <p class="text-sm sm:text-base md:text-lg font-bold text-slate-900 leading-snug">
-                        To encourage children towards sports so that they stay away from the addiction of mobile phones.
-                    </p>
-                </div>
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center icon-bounce">
-                    <img src="https://cdn-icons-png.flaticon.com/512/861/861512.png" alt="Sports encouragement" class="w-8 h-8 object-contain">
-                </div>
-            </div>
-
-            <!-- Objective 7 -->
-            <div class="objective-card bg-white rounded-2xl border-2 border-amber-100 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex items-center gap-3 sm:gap-5">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#A85A00] text-white flex items-center justify-center font-black text-lg sm:text-xl flex-shrink-0 shadow-sm">
-                    7
-                </div>
-                <div class="flex-grow">
-                    <p class="text-sm sm:text-base md:text-lg font-bold text-slate-900 leading-snug">
-                        To organize workshops to instill respect and values towards elders in children.
-                    </p>
-                </div>
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center icon-bounce">
-                    <img src="https://cdn-icons-png.flaticon.com/512/3281/3281329.png" alt="Respect & Values" class="w-8 h-8 object-contain">
-                </div>
-            </div>
-
-            <!-- Objective 8 -->
-            <div class="objective-card bg-white rounded-2xl border-2 border-sky-100 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex items-center gap-3 sm:gap-5">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#0873BA] text-white flex items-center justify-center font-black text-lg sm:text-xl flex-shrink-0 shadow-sm">
-                    8
-                </div>
-                <div class="flex-grow">
-                    <p class="text-sm sm:text-base md:text-lg font-bold text-slate-900 leading-snug">
-                        To awaken a sense of respect and pride for India in every Indian through devotion and patriotic programs.
-                    </p>
-                </div>
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center icon-bounce">
-                    <img src="https://cdn-icons-png.flaticon.com/512/3909/3909444.png" alt="Indian Flag & Devotion" class="w-8 h-8 object-contain">
-                </div>
-            </div>
-
-            <!-- Objective 9 -->
-            <div class="objective-card bg-white rounded-2xl border-2 border-fuchsia-100 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex items-center gap-3 sm:gap-5">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#AC1B6C] text-white flex items-center justify-center font-black text-lg sm:text-xl flex-shrink-0 shadow-sm">
-                    9
-                </div>
-                <div class="flex-grow">
-                    <p class="text-sm sm:text-base md:text-lg font-bold text-slate-900 leading-snug">
-                        To provide education and support for the livelihood of very poor children.
-                    </p>
-                </div>
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center icon-bounce">
-                    <img src="https://cdn-icons-png.flaticon.com/512/2997/2997295.png" alt="Education Support" class="w-8 h-8 object-contain">
-                </div>
-            </div>
-
-            <!-- Objective 10 -->
-            <div class="objective-card bg-white rounded-2xl border-2 border-red-100 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex items-center gap-3 sm:gap-5">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#B81919] text-white flex items-center justify-center font-black text-lg sm:text-xl flex-shrink-0 shadow-sm">
-                    10
-                </div>
-                <div class="flex-grow">
-                    <p class="text-sm sm:text-base md:text-lg font-bold text-slate-900 leading-snug">
-                        To organize religious ceremonies and satsang programs from time to time.
-                    </p>
-                </div>
-                <div class="w-10 h-10 flex-shrink-0 flex items-center justify-center icon-bounce">
-                    <img src="https://cdn-icons-png.flaticon.com/512/2769/2769623.png" alt="Spiritual & Satsang" class="w-8 h-8 object-contain">
-                </div>
-            </div>
-
         </section>
 
-        <!-- Mission Resolve Quote -->
-        <div class="bg-[#002D62] text-amber-300 border-2 border-amber-400/40 rounded-2xl p-5 text-center shadow-md">
-            <h3 class="text-base sm:text-xl md:text-2xl font-black uppercase tracking-wider">
+        <!-- 3. WHY CONTRIBUTE & SPIRITUAL SIGNIFICANCE OF SEVA -->
+        <section class="reveal-up bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-800 bg-amber-50 border border-amber-200 px-4 py-1 rounded-full">The Power of Compassionate Giving</span>
+                <h2 class="font-serif-heading text-3xl sm:text-4xl font-bold text-secondary">Why Your Contribution Matters</h2>
+                <p class="text-xs sm:text-sm text-stone-600">
+                    Serving elderly parents who have no one left in the world is considered one of the highest forms of human virtue. Your generosity transforms loneliness into dignity.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-[#FAF7F2] border border-amber-200/70 rounded-2xl p-6 space-y-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center font-serif-heading text-xl font-bold">I</div>
+                    <h3 class="text-lg font-bold text-secondary">Immediate Life Relief</h3>
+                    <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                        Every rupee goes directly toward nutritious daily meals, essential blood pressure and diabetes medicines, warm winter bedding, and emergency medical care for neglected senior citizens.
+                    </p>
+                </div>
+
+                <div class="bg-[#FAF7F2] border border-amber-200/70 rounded-2xl p-6 space-y-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-secondary text-white flex items-center justify-center font-serif-heading text-xl font-bold">II</div>
+                    <h3 class="text-lg font-bold text-secondary">Blessings & Inner Fulfillment</h3>
+                    <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                        In Indian tradition, the heartfelt blessings of a cared-for mother and father bring peace, prosperity, and emotional fulfillment to a donor's entire family across generations.
+                    </p>
+                </div>
+
+                <div class="bg-[#FAF7F2] border border-amber-200/70 rounded-2xl p-6 space-y-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-700 text-white flex items-center justify-center font-serif-heading text-xl font-bold">III</div>
+                    <h3 class="text-lg font-bold text-secondary">Celebrate Family Milestones</h3>
+                    <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                        Mark birthdays, wedding anniversaries, or the sacred remembrance of departed elders by sponsoring a special meal or health camp in their honor with our foundation residents.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. MISSION RESOLVE BANNER -->
+        <div class="reveal-up bg-secondary text-amber-300 border-2 border-amber-400/30 rounded-3xl p-6 sm:p-8 text-center shadow-md space-y-2">
+            <h3 class="font-serif-heading text-2xl sm:text-4xl font-bold tracking-wide">
                 “Service is our resolve, respect is our mission”
             </h3>
-            <p class="text-white text-xs sm:text-sm mt-2 max-w-2xl mx-auto leading-relaxed">
-                Let us all come together to build a society where parents are respected, children are protected, and human values are revived.
+            <p class="text-stone-200 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
+                Note: Our organization is deeply inspired by the ideals and devotion of Shravan Kumar; we are an independent humanitarian trust dedicated to serving parents and society in his noble spirit.
             </p>
         </div>
 
-        <!-- 4-Image Single-Row Gallery Preview (Clean Target="_blank" External Redirection) -->
-        <section class="bg-white border border-amber-200 rounded-3xl p-6 sm:p-8 shadow-sm">
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
-                <div class="text-center sm:text-left">
-                    <h3 class="text-xl sm:text-2xl font-extrabold text-[#A01515]">Activities & Glimpses</h3>
-                    <p class="text-xs sm:text-sm text-slate-500">A glance into our service programs and welfare camps</p>
+        <!-- 5. LATEST 4 PRECIOUS MOMENTS (Dynamically synced with Moments Archive) -->
+        <section class="reveal-up bg-white border border-amber-200/80 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary">Heartfelt Glimpses</span>
+                    <h3 class="font-serif-heading text-3xl font-bold text-secondary">Precious Moments of Care</h3>
+                    <p class="text-xs sm:text-sm text-stone-500">Recent photographs from our elder care drives, health camps, and community gatherings.</p>
                 </div>
 
-                <!-- View More Button (Clean Anchor with target="_blank") -->
-                <a href="https://sites.google.com/view/shravan-kumar-foundation/gallery" 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 bg-[#A01515] hover:bg-[#800020] text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-xl transition shadow-md hover:shadow-lg active:scale-95">
-                    <span>View More Photos</span>
-                    <span>→</span>
+                <a id="momentsBtnTop" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_top"
+                   class="inline-flex items-center gap-2 bg-primary hover:opacity-95 text-white text-xs sm:text-sm font-bold px-6 py-3 rounded-xl transition shadow-md">
+                    <span>Explore All Moments & Stories</span>
+                    <span>&rarr;</span>
                 </a>
             </div>
 
-            <!-- Exactly 4 Images in 1 Row (All Clickable to Open Gallery in New Tab) -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-                
-                <!-- Image 1 -->
-                <a href="https://sites.google.com/view/shravan-kumar-foundation/gallery" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="aspect-square rounded-2xl overflow-hidden border border-slate-200 shadow-sm group bg-slate-100 block cursor-pointer">
-                    <img src="https://i.ibb.co/C5BhV0T4/11111-1-1.png" 
-                         alt="Elderly Care & Support" 
-                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                </a>
-
-                <!-- Image 2 -->
-                <a href="https://sites.google.com/view/shravan-kumar-foundation/gallery" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="aspect-square rounded-2xl overflow-hidden border border-slate-200 shadow-sm group bg-slate-100 block cursor-pointer">
-                    <img src="https://i.ibb.co/TBJ9zHyV/11111-2-1.png" 
-                         alt="Medical & Health Camp" 
-                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                </a>
-
-                <!-- Image 3 -->
-                <a href="https://sites.google.com/view/shravan-kumar-foundation/gallery" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="aspect-square rounded-2xl overflow-hidden border border-slate-200 shadow-sm group bg-slate-100 block cursor-pointer">
-                    <img src="https://i.ibb.co/R4s4JmFX/11111-82.png" 
-                         alt="Community Food & Shelter Drive" 
-                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                </a>
-
-                <!-- Image 4 -->
-                <a href="https://sites.google.com/view/shravan-kumar-foundation/gallery" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="aspect-square rounded-2xl overflow-hidden border border-slate-200 shadow-sm group bg-slate-100 block cursor-pointer">
-                    <img src="https://i.ibb.co/8LT57SjX/11111-81.png" 
-                         alt="Cultural & Satsang Program" 
-                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                </a>
-
+            <!-- 4 Latest Photos Grid -->
+            <div id="latestMomentsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Loading Skeletons -->
+                <div class="aspect-square rounded-2xl bg-stone-100 animate-pulse"></div>
+                <div class="aspect-square rounded-2xl bg-stone-100 animate-pulse"></div>
+                <div class="aspect-square rounded-2xl bg-stone-100 animate-pulse"></div>
+                <div class="aspect-square rounded-2xl bg-stone-100 animate-pulse"></div>
             </div>
 
-            <!-- Direct Text Link -->
-            <div class="mt-5 text-center">
-                <a href="https://sites.google.com/view/shravan-kumar-foundation/gallery" 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   class="text-xs sm:text-sm font-semibold text-[#A01515] hover:underline cursor-pointer">
-                    Click here to open Full Gallery Page →
+            <div class="text-center pt-2">
+                <a id="momentsLinkBottom" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_top"
+                   class="text-xs sm:text-sm font-bold text-primary hover:underline">
+                    View Full Moments Archive & Service Stories &rarr;
                 </a>
             </div>
         </section>
 
-        <!-- Bottom Banner -->
-        <div class="bg-gradient-to-r from-[#941313] via-[#B81919] to-[#941313] text-white text-center py-4 px-4 rounded-2xl shadow-sm">
-            <p class="text-xs sm:text-sm font-bold tracking-wider uppercase">
-                JOIN US — SUPPORT US — TOGETHER LET'S BUILD A BETTER SOCIETY
-            </p>
+        <!-- 6. CALL TO ACTION BANNER -->
+        <div class="reveal-up bg-primary text-white text-center py-6 px-6 rounded-3xl shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <h4 class="font-serif-heading text-2xl font-bold">Want to Celebrate a Special Day or Support an Elder?</h4>
+                <p class="text-xs text-amber-100">Reach out to arrange a celebration, volunteer your time, or report an elderly person in need.</p>
+            </div>
+            <a id="aboutCtaBtn" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_top"
+               class="px-6 py-3 bg-white text-primary text-xs sm:text-sm font-extrabold rounded-xl hover:bg-amber-50 transition shadow flex-shrink-0">
+                Connect & Request Form
+            </a>
         </div>
 
     </div>
 
+    <!-- FULL-SIZE PHOTO LIGHTBOX MODAL -->
+    <div id="lightboxModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4" onclick="closeLightbox()">
+        <button onclick="closeLightbox()" class="absolute top-5 right-5 text-white bg-white/15 hover:bg-white/25 w-10 h-10 rounded-full text-2xl flex items-center justify-center">&times;</button>
+        <div class="max-w-4xl w-full flex flex-col items-center space-y-3" onclick="event.stopPropagation()">
+            <img id="lightboxImg" src="" alt="Enlarged Moment" class="max-h-[78vh] max-w-full object-contain rounded-2xl shadow-2xl">
+            <p id="lightboxCaption" class="text-white text-xs sm:text-sm font-medium text-center max-w-xl bg-white/10 px-4 py-2 rounded-full empty:hidden"></p>
+        </div>
+    </div>
+
+    <!-- DARK UNIFIED FOOTER -->
+    <footer class="bg-[#111827] text-stone-300 border-t border-stone-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-stone-800 pb-8">
+                <div class="space-y-3">
+                    <h3 class="font-serif-heading text-2xl font-bold text-white">Shravan Kumar Mother Father's Care Foundation</h3>
+                    <p class="text-xs text-stone-400 leading-relaxed">
+                        Inspired by the timeless devotion of Shravan Kumar. Dedicated to serving neglected elderly parents, nurturing moral values in youth, and building a compassionate society.
+                    </p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Direct Bank Contribution</h4>
+                    <p class="text-xs text-stone-300">Account Name: <strong class="text-white">SHRAVAN KUMAR MOTHER FATHER'S CARE FOUNDATION</strong></p>
+                    <p class="text-xs text-stone-300">Bank: <strong class="text-white">The Karur Vysya Bank Limited</strong></p>
+                    <p class="text-xs text-stone-300">A/c No.: <strong class="text-white font-mono">4102054000002331</strong> | IFSC: <strong class="text-white font-mono">KVBL0004102</strong></p>
+                    <p class="text-xs text-stone-300">UPI ID: <strong class="text-amber-300 font-mono">mswstatic.1450091826008008@kvbupi</strong></p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Quick Navigation</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a id="footerHomeLink" href="https://sites.google.com/view/shravan-kumar-foundation/home" target="_top" class="hover:text-white transition">Home & Objectives</a></li>
+                        <li><a id="footerAboutLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_top" class="hover:text-white transition">Our Story, Impact & Inquiry Form</a></li>
+                        <li><a id="footerMomentsLink" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_top" class="hover:text-white transition">Precious Moments & Service Stories</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-stone-500">
+                <p>Shravan Kumar Mother Father's Care Foundation (Mata Pita Sevarth Foundation). All Rights Reserved.</p>
+                <p>Service is our resolve, respect is our mission.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+        function setLanguage(langCode) {
+            var select = document.querySelector('select.goog-te-combo');
+            if (select) {
+                select.value = langCode;
+                select.dispatchEvent(new Event('change'));
+            } else {
+                showNotification("Translation menu is loading. Please select your language from the dropdown.", "info");
+            }
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbxiKJymtVR4POrAB1g5knvjchQtwHDD_2De9O1yEfWwo6BPs1WEg3rb2WGeBnhjQmerSg/exec";
+
+        const OBJECTIVES_DATA = [
+            {
+                num: 1,
+                color: "#1A4E9C",
+                title: "To provide medical facilities for elderly parents.",
+                detail: "Many senior citizens suffer silently from untreated chronic illnesses such as hypertension, diabetes, cataract, and joint pain due to financial hardship or lack of family support. We arrange regular doctor consultations, free diagnostic blood tests, essential daily medicines, and timely hospital referrals so every parent receives dignified healthcare."
+            },
+            {
+                num: 2,
+                color: "#187A44",
+                title: "To organize help camps from time to time.",
+                detail: "Our mobile welfare teams conduct multi-specialty health checkup camps, eye screening drives, blanket distribution campaigns during harsh winters, and essential ration kit distributions in underserved neighborhoods so help reaches the doorstep of those who cannot travel."
+            },
+            {
+                num: 3,
+                color: "#D11559",
+                title: "To free children and adults from the addiction of drugs.",
+                detail: "Substance abuse destroys young lives and breaks the hearts of aging parents. Through compassionate counseling, awareness drives in local communities, family support sessions, and rehabilitation guidance, we help youth and adults break free from addiction and rebuild a healthy, self-reliant future."
+            },
+            {
+                num: 4,
+                color: "#EA6A00",
+                title: "To provide food, shelter and medicines to elderly parents who are neglected and have no one to care for them.",
+                detail: "No mother or father should ever have to sleep hungry or alone on the streets. We provide a safe, loving home environment equipped with clean bedding, freshly cooked nutritious meals, round-the-clock care attendants, and complete emotional warmth for abandoned elders."
+            },
+            {
+                num: 5,
+                color: "#75268A",
+                title: "To organize programs for the entertainment and happiness of our senior citizens.",
+                detail: "Emotional loneliness is one of the greatest challenges of old age. We organize joyful cultural evenings, devotional music gatherings, festival celebrations, birthday honors, and interactive storytelling sessions that bring genuine laughter and bright smiles back to our elders."
+            },
+            {
+                num: 6,
+                color: "#0D878F",
+                title: "To encourage children towards sports so that they stay away from the addiction of mobile phones.",
+                detail: "Excessive screen time harms physical health, focus, and real-world family bonding among children. We organize neighborhood sports tournaments, morning fitness sessions, and outdoor team games to inspire children toward physical strength, teamwork, and healthy habits."
+            },
+            {
+                num: 7,
+                color: "#A85A00",
+                title: "To organize workshops to instill respect and values towards elders in children.",
+                detail: "A strong society is built on gratitude toward one's roots. Through interactive moral education workshops in schools and communities, we share inspiring stories like that of Shravan Kumar, teaching young minds empathy, patience, and lifelong reverence for their parents and grandparents."
+            },
+            {
+                num: 8,
+                color: "#0873BA",
+                title: "To awaken a sense of respect and pride for India in every Indian through devotion and patriotic programs.",
+                detail: "We celebrate national days, honor freedom fighters, and host cultural heritage assemblies that unite citizens across generations in love for the nation, civic responsibility, and selfless service to fellow countrymen."
+            },
+            {
+                num: 9,
+                color: "#AC1B6C",
+                title: "To provide education and support for the livelihood of very poor children.",
+                detail: "Poverty should never force a child out of school. We supply school books, uniforms, stationery, mentorship, and vocational skill support to children from struggling households so they can stand on their own feet and support their families with pride."
+            },
+            {
+                num: 10,
+                color: "#B81919",
+                title: "To organize religious ceremonies and satsang programs from time to time.",
+                detail: "Spiritual peace brings deep comfort in the golden years of life. We regularly host peaceful satsang gatherings, sacred discourses, and community prayer meets where senior citizens and families find inner calm, spiritual strength, and collective harmony."
+            }
+        ];
+
+        function showNotification(message, type = "success") {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            const bg = type === "error" ? "bg-red-900 text-white" : type === "info" ? "bg-slate-800 text-white" : "bg-emerald-900 text-white";
+            toast.className = `${bg} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all`;
+            toast.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="text-white/80 hover:text-white font-bold text-lg">&times;</button>`;
+            container.appendChild(toast);
+            setTimeout(() => { if (toast.parentElement) toast.remove(); }, 4500);
+        }
+
+        function copyText(text, label) {
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification(`${label} copied to clipboard.`);
+            }).catch(() => {
+                showNotification(`Please note the ${label}: ${text}`, "info");
+            });
+        }
+
+        function renderObjectives() {
+            const container = document.getElementById("objectivesContainer");
+            container.innerHTML = OBJECTIVES_DATA.map((obj, idx) => `
+                <div class="objective-card bg-white rounded-2xl border border-stone-200 hover:border-amber-300 shadow-sm hover:shadow-md transition cursor-pointer overflow-hidden"
+                     onclick="toggleObjective(this)">
+                    <div class="p-4 sm:p-5 flex items-center gap-4">
+                        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full text-white flex items-center justify-center font-extrabold text-base sm:text-lg flex-shrink-0 shadow-sm"
+                             style="background-color: ${obj.color};">
+                            ${obj.num}
+                        </div>
+                        <div class="flex-grow">
+                            <h3 class="text-sm sm:text-base md:text-lg font-bold text-stone-900 leading-snug">
+                                ${obj.title}
+                            </h3>
+                            <span class="text-[11px] font-semibold text-stone-400">Tap to read how we serve</span>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center flex-shrink-0 text-stone-600">
+                            <svg class="chevron-icon w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="objective-details bg-[#FAF7F2] border-t border-stone-200/80 px-5 sm:px-6">
+                        <p class="py-4 text-xs sm:text-sm text-stone-700 leading-relaxed">
+                            ${obj.detail}
+                        </p>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function toggleObjective(cardEl) {
+            const wasOpen = cardEl.classList.contains("open");
+            document.querySelectorAll(".objective-card").forEach(c => c.classList.remove("open"));
+            if (!wasOpen) cardEl.classList.add("open");
+        }
+
+        function openLightbox(imgSrc, caption) {
+            document.getElementById("lightboxImg").src = imgSrc;
+            document.getElementById("lightboxCaption").innerText = caption || "";
+            document.getElementById("lightboxModal").classList.remove("hidden");
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightboxModal").classList.add("hidden");
+        }
+
+        async function loadDynamicContent() {
+            try {
+                const res = await fetch(`${API_URL}?action=getAllPublic`);
+                const data = await res.json();
+                if (!data.success) return;
+
+                // Apply dynamic colors & links
+                const s = data.settings || {};
+                if (s.primaryColor) document.documentElement.style.setProperty('--primary-color', s.primaryColor);
+                if (s.secondaryColor) document.documentElement.style.setProperty('--secondary-color', s.secondaryColor);
+                if (s.accentColor) document.documentElement.style.setProperty('--accent-color', s.accentColor);
+
+                if (s.galleryPageUrl) {
+                    document.getElementById("momentsBtnTop").href = s.galleryPageUrl;
+                    document.getElementById("momentsLinkBottom").href = s.galleryPageUrl;
+                    document.getElementById("footerMomentsLink").href = s.galleryPageUrl;
+                }
+                if (s.aboutPageUrl) {
+                    document.getElementById("aboutCtaBtn").href = s.aboutPageUrl;
+                    document.getElementById("footerAboutLink").href = s.aboutPageUrl;
+                }
+                if (s.homePageUrl) {
+                    document.getElementById("footerHomeLink").href = s.homePageUrl;
+                }
+
+                // Render ONLY Latest 4 Moments from Database
+                const momentsGrid = document.getElementById("latestMomentsGrid");
+                const latestFour = (data.moments || []).slice(0, 4);
+
+                if (latestFour.length === 0) {
+                    momentsGrid.innerHTML = `<div class="col-span-full text-center py-8 text-xs sm:text-sm text-stone-500">New photographs from our field service drives will appear here soon.</div>`;
+                    return;
+                }
+
+                momentsGrid.innerHTML = latestFour.map(m => `
+                    <div class="group relative aspect-square rounded-2xl overflow-hidden border border-stone-200 bg-stone-100 shadow-sm cursor-pointer"
+                         onclick="openLightbox('${m.imageData}', '${(m.caption || "").replace(/'/g, "\\'")}')">
+                        <img src="${m.imageData}" alt="${m.caption || 'Precious Moment'}" loading="lazy"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">${m.category || "Care"}</span>
+                            ${m.caption ? `<p class="text-white text-xs font-medium line-clamp-2 mt-0.5">${m.caption}</p>` : ""}
+                        </div>
+                    </div>
+                `).join("");
+
+            } catch (err) {
+                console.error("Error loading dynamic moments:", err);
+            }
+        }
+
+        // Scroll Reveal Observer
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll(".reveal-up").forEach(el => observer.observe(el));
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderObjectives();
+            initScrollAnimations();
+            loadDynamicContent();
+        });
+    </script>
 </body>
 </html>
