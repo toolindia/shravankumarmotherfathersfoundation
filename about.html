@@ -3,141 +3,389 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - Shravan Kumar Mother Father's Care Foundation</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Our Story, Purpose & Connect - Shravan Kumar Mother Father's Care Foundation</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary-color: #8B1A1A;
+            --secondary-color: #142B4D;
+            --accent-color: #C58B2A;
+        }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #FAF7F2;
+            color: #1E293B;
+            overflow-x: hidden;
         }
-        .icon-float {
-            transition: transform 0.3s ease-in-out;
+        .font-serif-heading {
+            font-family: 'Cormorant Garamond', serif;
         }
-        .hover-card:hover .icon-float {
-            transform: translateY(-5px);
+        .bg-primary { background-color: var(--primary-color); }
+        .text-primary { color: var(--primary-color); }
+        .border-primary { border-color: var(--primary-color); }
+        .bg-secondary { background-color: var(--secondary-color); }
+        .text-secondary { color: var(--secondary-color); }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 360px;
+            width: calc(100% - 40px);
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-rose-100 selection:text-red-900">
+<body class="antialiased selection:bg-amber-100 selection:text-red-950">
 
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+    <div id="toastContainer"></div>
 
-        <!-- Header / Banner Title -->
-        <header class="text-center bg-white border border-amber-200/80 rounded-3xl p-6 sm:p-10 shadow-sm relative overflow-hidden">
-            <div class="inline-block bg-amber-50 text-amber-800 border border-amber-200 text-xs sm:text-sm font-bold uppercase px-4 py-1.5 rounded-full tracking-wider mb-3">
-                Know More About Our Work
+    <!-- Top Language & Heritage Bar -->
+    <div class="bg-[#111827] text-stone-200 border-b border-stone-800 py-2 px-4 text-xs">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <span class="font-medium tracking-wide text-amber-300/90 uppercase">Mata Pita Sevarth Foundation</span>
+            <div class="flex items-center gap-2">
+                <span class="text-stone-400">Read in:</span>
+                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition">English</button>
+                <button onclick="setLanguage('hi')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition">Hindi</button>
+                <div id="google_translate_element" class="inline-block"></div>
             </div>
-            
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-[#A01515] tracking-tight leading-tight uppercase">
-                ABOUT US
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-14">
+
+        <!-- 1. HERO HEADER -->
+        <header class="reveal-up text-center bg-white border border-amber-200/80 rounded-3xl p-8 sm:p-12 shadow-sm space-y-3">
+            <span class="inline-block bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold uppercase px-4 py-1.5 rounded-full tracking-widest">
+                About Our Humanitarian Journey
+            </span>
+            <h1 class="font-serif-heading text-4xl sm:text-6xl font-bold text-primary uppercase tracking-tight">
+                Our Story & Sacred Purpose
             </h1>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-[#1B365D] tracking-wide mt-1 uppercase">
+            <h2 class="text-lg sm:text-2xl font-extrabold text-secondary uppercase tracking-wide">
                 Shravan Kumar Mother Father's Care Foundation
             </h2>
-
-            <div class="mt-4 flex items-center justify-center gap-2">
-                <span class="h-0.5 w-12 bg-amber-400"></span>
-                <span class="text-amber-600 text-sm">✦ ✦ ✦</span>
-                <span class="h-0.5 w-12 bg-amber-400"></span>
-            </div>
+            <p class="text-xs sm:text-base text-stone-600 max-w-3xl mx-auto leading-relaxed pt-2">
+                Founded on the belief that no parent who spent a lifetime raising their children should ever be left helpless, hungry, or unloved in their twilight years.
+            </p>
         </header>
 
-        <!-- Introduction / Our Inspiration Section -->
-        <section class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
-            <div class="flex flex-col md:flex-row gap-8 items-center">
-                <div class="w-full md:w-1/3 flex justify-center">
-                    <div class="w-48 h-48 sm:w-64 sm:h-64 rounded-full bg-[#FAF7F2] border-4 border-amber-100 shadow-inner flex items-center justify-center p-6">
-                        <!-- Icon representing elderly care / respect -->
-                        <img src="https://cdn-icons-png.flaticon.com/512/3281/3281329.png" alt="Care and Respect" class="w-full h-full object-contain opacity-90">
+        <!-- 2. THE SPIRIT OF SHRAVAN KUMAR (Clear Inspiration Statement) -->
+        <section class="reveal-up bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 bg-[#FAF7F2] border border-amber-200 rounded-3xl p-6 sm:p-8 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-primary text-amber-200 font-serif-heading text-3xl font-bold flex items-center justify-center mx-auto shadow">
+                        SK
+                    </div>
+                    <h3 class="font-serif-heading text-2xl sm:text-3xl font-bold text-secondary">
+                        Inspired by Shravan Kumar
+                    </h3>
+                    <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                        In ancient Indian heritage, Shravan Kumar carried his blind, aging parents in two baskets balanced across his shoulders on a pilgrimage, placing their comfort above his own life.
+                    </p>
+                    <div class="bg-white border border-amber-200/80 rounded-xl p-3 text-xs text-stone-700 font-medium">
+                        <strong>Clarification:</strong> This foundation is not officially affiliated with any historical estate; rather, we are a modern social welfare trust deeply inspired by Shravan Kumar's timeless example of filial duty and unconditional devotion.
                     </div>
                 </div>
-                <div class="w-full md:w-2/3 space-y-4 text-center md:text-left">
-                    <h3 class="text-2xl sm:text-3xl font-extrabold text-[#1B365D] uppercase">Our Inspiration & Story</h3>
-                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
-                        Inspired by the legendary devotion of <strong>Shravan Kumar</strong> towards his blind parents, our foundation was established with a singular, unwavering focus: to serve those who have spent their lives serving us. In today's fast-paced world, many elderly citizens find themselves abandoned, neglected, or lacking basic medical and emotional support.
+
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-primary">Why We Began</span>
+                    <h3 class="font-serif-heading text-3xl sm:text-4xl font-bold text-secondary leading-tight">
+                        Restoring Dignity, Shelter, and Emotional Warmth to Forgotten Parents
+                    </h3>
+                    <p class="text-xs sm:text-base text-stone-600 leading-relaxed">
+                        Across cities and towns, countless elderly mothers and fathers face silent neglect—some abandoned due to poverty, others left alone as families fragment, and many unable to afford basic medicines or a warm meal. <strong>Shravan Kumar Mother Father's Care Foundation (Mata Pita Sevarth Foundation)</strong> was established to become the family they no longer have.
                     </p>
-                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
-                        Mata Pita Sevarth Foundation aims to bridge this gap. We are a registered non-profit organization dedicated to providing shelter, food, healthcare, and most importantly, dignity to senior citizens. Alongside elder care, we actively work on youth development, de-addiction programs, and instilling core cultural values in the younger generation.
+                    <p class="text-xs sm:text-base text-stone-600 leading-relaxed">
+                        Beyond offering safe shelter, nutritious food, and medical attention to senior citizens, we recognize that lasting social change begins with the younger generation. That is why our volunteers actively conduct moral value workshops for children, sports initiatives to reduce mobile addiction, drug de-addiction counseling, and support for underprivileged students.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- Mission and Vision (2 Column Grid) -->
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
-            <!-- Mission Card -->
-            <div class="hover-card bg-[#002D62] rounded-3xl p-8 shadow-md border-2 border-[#1A4E9C]/30 text-white flex flex-col items-center text-center">
-                <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-5 icon-float">
-                    <img src="https://cdn-icons-png.flaticon.com/512/1683/1683828.png" alt="Mission" class="w-10 h-10 object-contain filter invert opacity-90">
-                </div>
-                <h3 class="text-2xl font-black uppercase tracking-wider text-amber-300 mb-3">Our Mission</h3>
-                <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
-                    To actively rescue, rehabilitate, and support neglected elderly parents by providing them with a safe haven, medical care, and emotional warmth. We strive to eradicate drug addiction among youth and foster a society deeply rooted in respect and compassion.
+        <!-- 3. MISSION & VISION -->
+        <section class="reveal-up grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-secondary text-white rounded-3xl p-8 shadow-md space-y-3 border border-white/10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Our Daily Commitment</span>
+                <h3 class="font-serif-heading text-3xl font-bold">Our Mission</h3>
+                <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">
+                    To rescue, shelter, and care for neglected elderly parents with complete medical support, nutritious food, and emotional affection—while simultaneously protecting youth from addiction and instilling lifelong respect for elders and the nation.
                 </p>
             </div>
 
-            <!-- Vision Card -->
-            <div class="hover-card bg-[#A01515] rounded-3xl p-8 shadow-md border-2 border-[#D11559]/30 text-white flex flex-col items-center text-center">
-                <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-5 icon-float">
-                    <img src="https://cdn-icons-png.flaticon.com/512/3067/3067272.png" alt="Vision" class="w-10 h-10 object-contain filter invert opacity-90">
-                </div>
-                <h3 class="text-2xl font-black uppercase tracking-wider text-amber-300 mb-3">Our Vision</h3>
-                <p class="text-pink-100 text-sm sm:text-base leading-relaxed">
-                    To build an inclusive and morally awakened society where no elderly person is left uncared for, where children are empowered through sports and education, and where the eternal Indian values of family devotion are universally practiced.
+            <div class="bg-primary text-white rounded-3xl p-8 shadow-md space-y-3 border border-white/10">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-200">Our Long-Term Dream</span>
+                <h3 class="font-serif-heading text-3xl font-bold">Our Vision</h3>
+                <p class="text-xs sm:text-sm text-amber-50 leading-relaxed">
+                    To build a compassionate, morally awakened India where every senior citizen lives with security and honor, every child grows up rooted in family values and education, and selfless service becomes a shared way of life.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. THE SIGNIFICANCE & BLESSINGS OF SEVA & DONATION -->
+        <section class="reveal-up bg-white border border-amber-200/80 rounded-3xl p-6 sm:p-10 shadow-sm space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <span class="text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-4 py-1 rounded-full">The Joy of Selfless Seva</span>
+                <h2 class="font-serif-heading text-3xl sm:text-4xl font-bold text-secondary">What You Gain by Serving & Supporting</h2>
+                <p class="text-xs sm:text-sm text-stone-600">
+                    When you extend your hand to support an elderly parent or an underprivileged child, the impact returns to your life in profound ways.
                 </p>
             </div>
 
-        </section>
-
-        <!-- Core Values -->
-        <section class="bg-white border border-amber-200 rounded-3xl p-6 sm:p-10 shadow-sm">
-            <div class="text-center mb-8">
-                <h3 class="text-2xl sm:text-3xl font-extrabold text-[#A01515] uppercase">Our Core Values</h3>
-                <p class="text-sm sm:text-base text-slate-500 mt-2">The principles that guide our daily actions</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                <!-- Value 1 -->
-                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition">
-                    <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Compassion" class="w-12 h-12 mx-auto mb-3">
-                    <h4 class="text-lg font-bold text-[#1B365D] uppercase mb-1">Compassion</h4>
-                    <p class="text-xs text-slate-600">Treating every individual with empathy, kindness, and deep understanding.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-[#FAF7F2] border border-stone-200 rounded-2xl p-5 space-y-2">
+                    <h4 class="text-base font-extrabold text-primary">1. Heartfelt Blessings</h4>
+                    <p class="text-xs text-stone-600 leading-relaxed">
+                        The genuine prayers of a mother or father whose pain you eased carry spiritual grace and protection for your family.
+                    </p>
                 </div>
-                
-                <!-- Value 2 -->
-                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition">
-                    <img src="https://cdn-icons-png.flaticon.com/512/3281/3281329.png" alt="Respect" class="w-12 h-12 mx-auto mb-3">
-                    <h4 class="text-lg font-bold text-[#1B365D] uppercase mb-1">Respect</h4>
-                    <p class="text-xs text-slate-600">Upholding the dignity of our elders and honoring their lifetime of contributions.</p>
+                <div class="bg-[#FAF7F2] border border-stone-200 rounded-2xl p-5 space-y-2">
+                    <h4 class="text-base font-extrabold text-secondary">2. Deep Inner Peace</h4>
+                    <p class="text-xs text-stone-600 leading-relaxed">
+                        Sharing meals, medicines, or time with elders brings a quiet, lasting satisfaction that material achievements rarely provide.
+                    </p>
                 </div>
-
-                <!-- Value 3 -->
-                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition">
-                    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" alt="Service" class="w-12 h-12 mx-auto mb-3">
-                    <h4 class="text-lg font-bold text-[#1B365D] uppercase mb-1">Selfless Service</h4>
-                    <p class="text-xs text-slate-600">Working unconditionally for the betterment of society without seeking personal gain.</p>
+                <div class="bg-[#FAF7F2] border border-stone-200 rounded-2xl p-5 space-y-2">
+                    <h4 class="text-base font-extrabold text-amber-800">3. Living Example for Children</h4>
+                    <p class="text-xs text-stone-600 leading-relaxed">
+                        When your children witness you honoring and helping senior citizens, they naturally learn compassion and family values.
+                    </p>
                 </div>
-
-                <!-- Value 4 -->
-                <div class="bg-slate-50 border border-slate-100 rounded-2xl p-5 text-center shadow-sm hover:shadow-md transition">
-                    <img src="https://cdn-icons-png.flaticon.com/512/3909/3909444.png" alt="Integrity" class="w-12 h-12 mx-auto mb-3">
-                    <h4 class="text-lg font-bold text-[#1B365D] uppercase mb-1">Integrity</h4>
-                    <p class="text-xs text-slate-600">Maintaining complete transparency and honesty in all our foundation's activities.</p>
+                <div class="bg-[#FAF7F2] border border-stone-200 rounded-2xl p-5 space-y-2">
+                    <h4 class="text-base font-extrabold text-emerald-800">4. Meaningful Celebrations</h4>
+                    <p class="text-xs text-stone-600 leading-relaxed">
+                        Hosting a birthday, anniversary, or memorial feast at our care center turns personal milestones into shared joy for dozens of elders.
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- Bottom Banner -->
-        <div class="bg-gradient-to-r from-[#941313] via-[#B81919] to-[#941313] text-white text-center py-4 px-4 rounded-2xl shadow-sm">
-            <p class="text-xs sm:text-sm font-bold tracking-wider uppercase">
-                JOIN US — SUPPORT US — TOGETHER LET'S BUILD A BETTER SOCIETY
-            </p>
-        </div>
+        <!-- 5. UNIFIED SUPPORTER, CELEBRATION & ASSISTANCE INQUIRY FORM -->
+        <section id="connectFormSection" class="reveal-up bg-white border-2 border-amber-300/70 rounded-3xl p-6 sm:p-10 shadow-lg space-y-6">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-xs font-bold uppercase tracking-widest text-white bg-primary px-4 py-1.5 rounded-full">Single Window Connect</span>
+                <h2 class="font-serif-heading text-3xl sm:text-4xl font-bold text-secondary">Connect, Celebrate, Contribute or Seek Help</h2>
+                <p class="text-xs sm:text-sm text-stone-600">
+                    Whether you wish to confirm a donation, organize a family celebration or memorial meal with our elders, volunteer, or inform us about an elderly person needing care, please complete this single form below.
+                </p>
+            </div>
+
+            <form onsubmit="submitUnifiedForm(event)" class="max-w-4xl mx-auto space-y-5 pt-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">Your Full Name *</label>
+                        <input type="text" id="fName" required placeholder="Enter your complete name"
+                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">Mobile / WhatsApp Number *</label>
+                        <input type="tel" id="fPhone" required placeholder="Enter 10-digit mobile number"
+                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">Email Address (Optional)</label>
+                        <input type="email" id="fEmail" placeholder="For receipt or written updates"
+                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">City & State *</label>
+                        <input type="text" id="fCity" required placeholder="Example: New Delhi, Delhi"
+                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-1">
+                        <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">How Would You Like to Connect? *</label>
+                        <select id="fPurpose" required
+                                class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                            <option value="Donation & Receipt Confirmation">Donation & Receipt Confirmation</option>
+                            <option value="Organize a Function / Birthday / Memorial Meal">Organize a Function / Birthday / Memorial Meal</option>
+                            <option value="Sponsor Medicines / Ration / Winter Kit">Sponsor Medicines / Ration / Winter Kit</option>
+                            <option value="Report an Elderly Parent Needing Care">Report an Elderly Parent Needing Care</option>
+                            <option value="Join as a Volunteer / Workshop Partner">Join as a Volunteer / Workshop Partner</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">Preferred Date (If Event / Visit)</label>
+                        <input type="date" id="fDate"
+                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">Donation Ref / Expected Guests</label>
+                        <input type="text" id="fDetails" placeholder="e.g. UTR No. or 25 Elders Meal"
+                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">Your Message, Event Details, or Assistance Request *</label>
+                    <textarea id="fMessage" rows="4" required placeholder="Please share details about the occasion you wish to celebrate, your contribution, or how our team can assist..."
+                              class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]"></textarea>
+                </div>
+
+                <div class="text-center pt-2">
+                    <button type="submit" id="submitFormBtn"
+                            class="w-full sm:w-auto px-10 py-4 bg-primary text-white text-sm font-extrabold rounded-xl hover:opacity-95 transition shadow-lg">
+                        Send Request to Foundation Care Team
+                    </button>
+                </div>
+            </form>
+        </section>
 
     </div>
 
+    <!-- DARK UNIFIED FOOTER -->
+    <footer class="bg-[#111827] text-stone-300 border-t border-stone-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-stone-800 pb-8">
+                <div class="space-y-3">
+                    <h3 class="font-serif-heading text-2xl font-bold text-white">Shravan Kumar Mother Father's Care Foundation</h3>
+                    <p class="text-xs text-stone-400 leading-relaxed">
+                        Inspired by the timeless devotion of Shravan Kumar. Dedicated to serving neglected elderly parents, nurturing moral values in youth, and building a compassionate society.
+                    </p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Direct Bank Contribution</h4>
+                    <p class="text-xs text-stone-300">Account Name: <strong class="text-white">SHRAVAN KUMAR MOTHER FATHER'S CARE FOUNDATION</strong></p>
+                    <p class="text-xs text-stone-300">Bank: <strong class="text-white">The Karur Vysya Bank Limited</strong></p>
+                    <p class="text-xs text-stone-300">A/c No.: <strong class="text-white font-mono">4102054000002331</strong> | IFSC: <strong class="text-white font-mono">KVBL0004102</strong></p>
+                    <p class="text-xs text-stone-300">UPI ID: <strong class="text-amber-300 font-mono">mswstatic.1450091826008008@kvbupi</strong></p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Quick Navigation</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a id="footerHomeLink" href="https://sites.google.com/view/shravan-kumar-foundation/home" target="_top" class="hover:text-white transition">Home & Objectives</a></li>
+                        <li><a id="footerAboutLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_top" class="hover:text-white transition">Our Story, Impact & Inquiry Form</a></li>
+                        <li><a id="footerMomentsLink" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_top" class="hover:text-white transition">Precious Moments & Service Stories</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-stone-500">
+                <p>Shravan Kumar Mother Father's Care Foundation (Mata Pita Sevarth Foundation). All Rights Reserved.</p>
+                <p>Service is our resolve, respect is our mission.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+        function setLanguage(langCode) {
+            var select = document.querySelector('select.goog-te-combo');
+            if (select) {
+                select.value = langCode;
+                select.dispatchEvent(new Event('change'));
+            } else {
+                showNotification("Translation menu is initializing. Please choose from the dropdown.", "info");
+            }
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbxiKJymtVR4POrAB1g5knvjchQtwHDD_2De9O1yEfWwo6BPs1WEg3rb2WGeBnhjQmerSg/exec";
+
+        function showNotification(message, type = "success") {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            const bg = type === "error" ? "bg-red-900 text-white" : type === "info" ? "bg-slate-800 text-white" : "bg-emerald-900 text-white";
+            toast.className = `${bg} px-4 py-3.5 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3`;
+            toast.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="text-white/80 hover:text-white font-bold text-lg">&times;</button>`;
+            container.appendChild(toast);
+            setTimeout(() => { if (toast.parentElement) toast.remove(); }, 5500);
+        }
+
+        async function loadSettings() {
+            try {
+                const res = await fetch(`${API_URL}?action=getAllPublic`);
+                const data = await res.json();
+                if (!data.success || !data.settings) return;
+                const s = data.settings;
+                if (s.primaryColor) document.documentElement.style.setProperty('--primary-color', s.primaryColor);
+                if (s.secondaryColor) document.documentElement.style.setProperty('--secondary-color', s.secondaryColor);
+                if (s.accentColor) document.documentElement.style.setProperty('--accent-color', s.accentColor);
+                if (s.homePageUrl) document.getElementById("footerHomeLink").href = s.homePageUrl;
+                if (s.aboutPageUrl) document.getElementById("footerAboutLink").href = s.aboutPageUrl;
+                if (s.galleryPageUrl) document.getElementById("footerMomentsLink").href = s.galleryPageUrl;
+            } catch (err) {}
+        }
+
+        async function submitUnifiedForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById("submitFormBtn");
+            btn.disabled = true;
+            btn.innerText = "Submitting Your Request...";
+
+            const payload = {
+                action: "submitInquiry",
+                fullName: document.getElementById("fName").value.trim(),
+                phone: document.getElementById("fPhone").value.trim(),
+                email: document.getElementById("fEmail").value.trim(),
+                cityState: document.getElementById("fCity").value.trim(),
+                purpose: document.getElementById("fPurpose").value,
+                eventDate: document.getElementById("fDate").value || "Not Specified",
+                details: document.getElementById("fDetails").value.trim() || "Not Specified",
+                message: document.getElementById("fMessage").value.trim()
+            };
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify(payload)
+                });
+                const d = await res.json();
+                if (d.success) {
+                    showNotification(d.message);
+                    e.target.reset();
+                } else {
+                    showNotification(d.message || "Unable to submit request. Please try again.", "error");
+                }
+            } catch (err) {
+                showNotification("Network issue while submitting. Please try again shortly.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Send Request to Foundation Care Team";
+            }
+        }
+
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add("visible");
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll(".reveal-up").forEach(el => observer.observe(el));
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initScrollAnimations();
+            loadSettings();
+        });
+    </script>
 </body>
 </html>
