@@ -34,7 +34,6 @@
         .text-accent { color: var(--accent-color); }
         .bg-accent { background-color: var(--accent-color); }
 
-        /* Hero Atmospheric Overlay & Motion */
         .hero-backdrop {
             background: linear-gradient(125deg, rgba(16, 36, 62, 0.94) 0%, rgba(122, 21, 21, 0.88) 55%, rgba(28, 25, 23, 0.95) 100%);
         }
@@ -47,7 +46,6 @@
             animation: slowZoom 22s ease-in-out infinite;
         }
 
-        /* Scroll Reveal Animations */
         .reveal-item {
             opacity: 0;
             transform: translateY(28px);
@@ -58,7 +56,6 @@
             transform: translateY(0);
         }
 
-        /* Smooth Accordion Transition */
         .pillar-body {
             max-height: 0;
             overflow: hidden;
@@ -77,7 +74,6 @@
             box-shadow: 0 12px 30px -10px rgba(122, 21, 21, 0.14);
         }
 
-        /* Clean Google Translate Override so it never breaks layout */
         .goog-te-banner-frame.skiptranslate { display: none !important; }
         body { top: 0px !important; }
         .goog-logo-link, .goog-te-gadget span { display: none !important; }
@@ -94,7 +90,6 @@
             cursor: pointer !important;
         }
 
-        /* On-Screen Toast Notifications */
         #toastStack {
             position: fixed;
             bottom: 24px;
@@ -120,7 +115,7 @@
     <!-- On-Screen Toast Notification Container -->
     <div id="toastStack"></div>
 
-    <!-- Compact Top Language Bar (Designed to sit neatly inside embedded frames) -->
+    <!-- Compact Top Language Bar -->
     <div class="bg-[#0F172A] text-stone-300 border-b border-stone-800 px-4 py-2">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
@@ -138,7 +133,6 @@
 
     <!-- FULL-BLEED EDITORIAL HERO SECTION -->
     <section class="relative overflow-hidden text-white">
-        <!-- Subtle Warm Photographic Backdrop -->
         <div class="absolute inset-0 z-0 overflow-hidden">
             <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=1800&q=80" 
                  alt="Caring hands holding elderly hands" 
@@ -149,7 +143,7 @@
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 
-                <!-- Left Editorial Narrative (7 Columns) -->
+                <!-- Left Editorial Narrative -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-amber-300/30 px-4 py-1.5 rounded-full">
                         <span class="text-xs font-bold uppercase tracking-widest text-amber-300">
@@ -175,7 +169,7 @@
                            class="px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition shadow-lg">
                             Support an Elder Today
                         </a>
-                        <a id="heroAboutLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_top"
+                        <a id="heroAboutLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_blank" rel="noopener noreferrer"
                            class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition backdrop-blur-sm">
                             Our Story &amp; Connect
                         </a>
@@ -198,7 +192,7 @@
                     </div>
                 </div>
 
-                <!-- Right Floating Contribution Card (5 Columns) -->
+                <!-- Right Floating Contribution Card -->
                 <div id="contributeSection" class="lg:col-span-5">
                     <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border border-amber-200/60 space-y-5">
                         <div class="flex items-center justify-between border-b border-stone-200 pb-4">
@@ -268,7 +262,7 @@
                         </div>
 
                         <div class="text-center pt-1">
-                            <a id="cardReceiptLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_top"
+                            <a id="cardReceiptLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_blank" rel="noopener noreferrer"
                                class="text-xs font-bold text-primary hover:underline">
                                 Completed a contribution? Share details for acknowledgment &rarr;
                             </a>
@@ -310,7 +304,7 @@
                     When elderly parents are left without shelter or medical care, we step forward as their family. Alongside elder care, we actively guide young minds away from drugs and mobile addiction through sports, education, and cultural values.
                 </p>
                 <div class="pt-2">
-                    <a id="storyReadMoreLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_top"
+                    <a id="storyReadMoreLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-secondary hover:text-primary transition">
                         <span>Read Our Full Journey &amp; Purpose</span>
                         <span>&rarr;</span>
@@ -319,7 +313,7 @@
             </div>
         </section>
 
-        <!-- SECTION 2: THE 10 PILLARS OF SERVICE (Interactive Click-to-Expand) -->
+        <!-- SECTION 2: THE 10 PILLARS OF SERVICE -->
         <section class="reveal-item space-y-8">
             <div class="text-center max-w-3xl mx-auto space-y-3">
                 <span class="text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-4 py-1.5 rounded-full">
@@ -377,7 +371,7 @@
             </div>
         </section>
 
-        <!-- SECTION 4: LATEST 4 PRECIOUS MOMENTS (Synced with Moments Page) -->
+        <!-- SECTION 4: LATEST 4 PRECIOUS MOMENTS -->
         <section class="reveal-item space-y-8">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 border-b border-stone-200 pb-5">
                 <div class="space-y-1.5">
@@ -386,7 +380,7 @@
                     <p class="text-xs sm:text-sm text-stone-600">Recent glimpses from our elder care home, medical camps, and community gatherings.</p>
                 </div>
 
-                <a id="momentsTopBtn" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_top"
+                <a id="momentsTopBtn" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_blank" rel="noopener noreferrer"
                    class="px-6 py-3 rounded-xl bg-primary hover:opacity-95 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition shadow-md flex-shrink-0">
                     Explore All Moments &amp; Stories &rarr;
                 </a>
@@ -412,7 +406,7 @@
                     Use our single-window connection form to book a special meal service for your family occasion, request a donation receipt, or alert our rescue team about an abandoned senior citizen.
                 </p>
             </div>
-            <a id="bottomConnectBtn" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_top"
+            <a id="bottomConnectBtn" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_blank" rel="noopener noreferrer"
                class="px-8 py-4 rounded-xl bg-secondary hover:opacity-95 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider transition shadow-lg flex-shrink-0">
                 Open Connection Form &rarr;
             </a>
@@ -451,9 +445,9 @@
                 <div class="space-y-2.5">
                     <h4 class="text-xs font-bold uppercase tracking-widest text-amber-400">Foundation Pages</h4>
                     <ul class="space-y-2 text-xs">
-                        <li><a id="footerHomeLink" href="https://sites.google.com/view/shravan-kumar-foundation/home" target="_top" class="hover:text-white transition">Home &amp; Ten Pillars of Seva</a></li>
-                        <li><a id="footerAboutLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_top" class="hover:text-white transition">Our Story, Impact &amp; Inquiry Form</a></li>
-                        <li><a id="footerMomentsLink" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_top" class="hover:text-white transition">Precious Moments &amp; Service Stories</a></li>
+                        <li><a id="footerHomeLink" href="https://sites.google.com/view/shravan-kumar-foundation/home" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Home &amp; Ten Pillars of Seva</a></li>
+                        <li><a id="footerAboutLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Our Story, Impact &amp; Inquiry Form</a></li>
+                        <li><a id="footerMomentsLink" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Precious Moments &amp; Service Stories</a></li>
                     </ul>
                 </div>
             </div>
@@ -644,7 +638,6 @@
                     document.getElementById("footerHomeLink").href = s.homePageUrl;
                 }
 
-                // Render ONLY Latest 4 Moments from PreciousMoments database
                 const grid = document.getElementById("homeMomentsGrid");
                 const latestFour = (data.moments || []).slice(0, 4);
 
