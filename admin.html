@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foundation Control Center - Shravan Kumar Mother Father's Care Foundation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8B1A1A;
+            --secondary-color: #142B4D;
+            --accent-color: #C58B2A;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8F5F0;
+            color: #1E293B;
+        }
+        .font-serif-heading {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .bg-primary { background-color: var(--primary-color); }
+        .text-primary { color: var(--primary-color); }
+        .border-primary { border-color: var(--primary-color); }
+        .bg-secondary { background-color: var(--secondary-color); }
+        .text-secondary { color: var(--secondary-color); }
+
+        /* Custom Toast Notification */
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 360px;
+            width: calc(100% - 40px);
+        }
+        .toast-item {
+            animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+    <!-- On-Screen Notification Container -->
+    <div id="toastContainer"></div>
+
+    <!-- Language Translator Bar -->
+    <div class="bg-[#111827] text-stone-200 border-b border-stone-800 py-2 px-4 text-xs">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <span class="font-medium tracking-wide text-stone-400 uppercase">Foundation Management Portal</span>
+            <div class="flex items-center gap-2">
+                <span class="text-stone-400">Language:</span>
+                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition">English</button>
+                <button onclick="setLanguage('hi')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition">Hindi</button>
+                <div id="google_translate_element" class="inline-block"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <main id="loginSection" class="flex-grow flex items-center justify-center p-4 py-12">
+        <div class="bg-white border border-stone-200 rounded-3xl max-w-md w-full p-8 shadow-xl space-y-6">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mx-auto">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <h1 class="font-serif-heading text-3xl font-bold text-secondary">Administrator Access</h1>
+                <p class="text-xs text-stone-500">Shravan Kumar Mother Father's Care Foundation</p>
+            </div>
+
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Enter Security PIN</label>
+                    <input type="password" id="pinInput" required placeholder="••••"
+                           class="w-full px-4 py-3 text-center text-xl tracking-[0.5em] font-bold bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                </div>
+                <button type="submit" id="loginBtn"
+                        class="w-full py-3.5 bg-primary text-white text-sm font-bold rounded-xl hover:opacity-95 transition shadow-md flex items-center justify-center gap-2">
+                    <span id="loginBtnText">Unlock Control Center</span>
+                    <div id="loginSpinner" class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin hidden"></div>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- ADMIN DASHBOARD (Hidden until authenticated) -->
+    <main id="dashboardSection" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- Top Header -->
+        <div class="bg-white border border-stone-200 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full">Authorized Workspace</span>
+                <h1 class="font-serif-heading text-3xl sm:text-4xl font-bold text-secondary mt-2">Foundation Control Center</h1>
+                <p class="text-xs sm:text-sm text-stone-500">Manage precious moments, service stories, supporter inquiries, and website appearance.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <button onclick="loadAllAdminData()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition">
+                    Refresh Records
+                </button>
+                <button onclick="logoutAdmin()" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+            <button onclick="switchTab('moments')" id="tab-moments" class="tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-secondary text-white transition">
+                Precious Moments (Photos)
+            </button>
+            <button onclick="switchTab('articles')" id="tab-articles" class="tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 transition">
+                Stories of Service (Articles)
+            </button>
+            <button onclick="switchTab('inquiries')" id="tab-inquiries" class="tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 transition">
+                Supporter Inquiries
+            </button>
+            <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 transition">
+                Appearance & Security Settings
+            </button>
+        </div>
+
+        <!-- TAB 1: PRECIOUS MOMENTS -->
+        <section id="panel-moments" class="space-y-8">
+            <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                <h2 class="font-serif-heading text-2xl font-bold text-secondary mb-1">Share a Precious Moment</h2>
+                <p class="text-xs text-stone-500 mb-6">Upload photographs of elder care, food drives, or community celebrations. Captions are optional.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Select Photograph(s)</label>
+                            <input type="file" id="momentFiles" accept="image/*" multiple onchange="previewMomentFiles(event)"
+                                   class="block w-full text-xs text-stone-600 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-secondary file:text-white hover:file:opacity-90 cursor-pointer border border-stone-200 rounded-xl p-1.5">
+                        </div>
+                        <div id="momentPreviewGrid" class="flex flex-wrap gap-2 empty:hidden"></div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Heartfelt Caption (Optional)</label>
+                            <input type="text" id="momentCaption" placeholder="Example: Morning health checkup and warm meal distribution for our elders"
+                                   class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#142B4D]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Service Category</label>
+                            <select id="momentCategory" class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#142B4D]">
+                                <option value="Elder Care & Shelter">Elder Care & Shelter</option>
+                                <option value="Medical & Health Camp">Medical & Health Camp</option>
+                                <option value="Food & Nutrition Seva">Food & Nutrition Seva</option>
+                                <option value="Youth & Values Workshop">Youth & Values Workshop</option>
+                                <option value="Spiritual & Satsang">Spiritual & Satsang</option>
+                            </select>
+                        </div>
+                        <button onclick="uploadMoments()" id="uploadMomentBtn"
+                                class="w-full py-3 bg-primary text-white text-xs sm:text-sm font-bold rounded-xl hover:opacity-95 transition shadow-md">
+                            Publish Precious Moment
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Existing Moments List -->
+            <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                <h3 class="font-serif-heading text-2xl font-bold text-secondary mb-4">Published Moments Archive</h3>
+                <div id="adminMomentsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: STORIES OF SERVICE (ARTICLES) -->
+        <section id="panel-articles" class="hidden space-y-8">
+            <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                <h2 class="font-serif-heading text-2xl font-bold text-secondary mb-1">Write a Story of Service</h2>
+                <p class="text-xs text-stone-500 mb-6">Publish detailed updates, inspiring elder stories, and community awareness articles.</p>
+
+                <form onsubmit="publishArticle(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Story Headline *</label>
+                            <input type="text" id="artTitle" required placeholder="Enter a meaningful title"
+                                   class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#142B4D]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Short Summary / Subtitle</label>
+                            <input type="text" id="artSubtitle" placeholder="Brief introduction to the story"
+                                   class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#142B4D]">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Featured Photograph (Optional)</label>
+                            <input type="file" id="artImage" accept="image/*"
+                                   class="block w-full text-xs text-stone-600 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-secondary file:text-white border border-stone-200 rounded-xl p-1.5">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Author / Desk Name</label>
+                            <input type="text" id="artAuthor" value="Foundation Care Desk"
+                                   class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#142B4D]">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Full Story Content *</label>
+                        <textarea id="artContent" rows="5" required placeholder="Share the complete story, impact, and message for readers..."
+                                  class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#142B4D]"></textarea>
+                    </div>
+
+                    <button type="submit" id="publishArtBtn"
+                            class="px-8 py-3 bg-primary text-white text-xs sm:text-sm font-bold rounded-xl hover:opacity-95 transition shadow-md">
+                        Publish Story
+                    </button>
+                </form>
+            </div>
+
+            <!-- Existing Articles List -->
+            <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                <h3 class="font-serif-heading text-2xl font-bold text-secondary mb-4">Published Stories</h3>
+                <div id="adminArticlesList" class="space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SUPPORTER INQUIRIES -->
+        <section id="panel-inquiries" class="hidden space-y-6">
+            <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6">
+                    <div>
+                        <h2 class="font-serif-heading text-2xl font-bold text-secondary">Supporter & Care Inquiries</h2>
+                        <p class="text-xs text-stone-500">Review donation confirmations, celebration bookings, volunteer requests, and elder assistance calls.</p>
+                    </div>
+                </div>
+                <div id="inquiriesContainer" class="space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: SYSTEM SETTINGS -->
+        <section id="panel-settings" class="hidden">
+            <div class="bg-white border border-stone-200 rounded-3xl p-6 sm:p-8 shadow-sm max-w-3xl">
+                <h2 class="font-serif-heading text-2xl font-bold text-secondary mb-1">Appearance & Security Settings</h2>
+                <p class="text-xs text-stone-500 mb-6">Customize the color palette across all foundation pages and update your security PIN.</p>
+
+                <form onsubmit="saveSystemSettings(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 border border-stone-200 rounded-2xl bg-stone-50">
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-2">Primary Theme Color</label>
+                            <input type="color" id="setPrimaryColor" value="#8B1A1A" class="w-full h-10 rounded cursor-pointer border-0">
+                        </div>
+                        <div class="p-4 border border-stone-200 rounded-2xl bg-stone-50">
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-2">Secondary Theme Color</label>
+                            <input type="color" id="setSecondaryColor" value="#142B4D" class="w-full h-10 rounded cursor-pointer border-0">
+                        </div>
+                        <div class="p-4 border border-stone-200 rounded-2xl bg-stone-50">
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-2">Accent Gold Color</label>
+                            <input type="color" id="setAccentColor" value="#C58B2A" class="w-full h-10 rounded cursor-pointer border-0">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Administrator Security PIN</label>
+                            <input type="text" id="setAdminPin" required class="w-full px-4 py-2.5 text-sm font-mono bg-stone-50 border border-stone-300 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Moments Page Web Link</label>
+                            <input type="url" id="setGalleryUrl" class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">About & Connect Page Web Link</label>
+                            <input type="url" id="setAboutUrl" class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-600 mb-1.5">Home Page Web Link</label>
+                            <input type="url" id="setHomeUrl" class="w-full px-4 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="saveSettingsBtn"
+                            class="px-8 py-3 bg-secondary text-white text-xs sm:text-sm font-bold rounded-xl hover:opacity-95 transition shadow-md">
+                        Save All Settings
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- EDIT MODAL FOR MOMENTS & ARTICLES -->
+    <div id="editModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-stone-200 pb-3">
+                <h3 id="editModalTitle" class="font-serif-heading text-2xl font-bold text-secondary">Edit Record</h3>
+                <button onclick="closeEditModal()" class="text-stone-400 hover:text-stone-700 text-2xl">&times;</button>
+            </div>
+            <div id="editModalBody" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- CONFIRM DELETE MODAL (Replaces Browser Confirm Dialog) -->
+    <div id="confirmModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
+            <h3 class="font-serif-heading text-2xl font-bold text-secondary">Confirm Removal</h3>
+            <p id="confirmModalText" class="text-xs sm:text-sm text-stone-600">Are you sure you want to permanently remove this record?</p>
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeConfirmModal()" class="w-1/2 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">Cancel</button>
+                <button id="confirmActionBtn" class="w-1/2 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold">Yes, Remove</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DARK UNIFIED FOOTER -->
+    <footer class="bg-[#111827] text-stone-300 border-t border-stone-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-stone-800 pb-8">
+                <div class="space-y-3">
+                    <h3 class="font-serif-heading text-2xl font-bold text-white">Shravan Kumar Mother Father's Care Foundation</h3>
+                    <p class="text-xs text-stone-400 leading-relaxed">
+                        Inspired by the timeless devotion of Shravan Kumar. Dedicated to serving neglected elderly parents, nurturing moral values in youth, and building a compassionate society.
+                    </p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Direct Bank Contribution</h4>
+                    <p class="text-xs text-stone-300">Account Name: <strong class="text-white">SHRAVAN KUMAR MOTHER FATHER'S CARE FOUNDATION</strong></p>
+                    <p class="text-xs text-stone-300">Bank: <strong class="text-white">The Karur Vysya Bank Limited</strong></p>
+                    <p class="text-xs text-stone-300">A/c No.: <strong class="text-white font-mono">4102054000002331</strong> | IFSC: <strong class="text-white font-mono">KVBL0004102</strong></p>
+                    <p class="text-xs text-stone-300">UPI ID: <strong class="text-amber-300 font-mono">mswstatic.1450091826008008@kvbupi</strong></p>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Quick Navigation</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a id="footerHomeLink" href="https://sites.google.com/view/shravan-kumar-foundation/home" target="_top" class="hover:text-white transition">Home & Objectives</a></li>
+                        <li><a id="footerAboutLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_top" class="hover:text-white transition">Our Story, Impact & Inquiry Form</a></li>
+                        <li><a id="footerMomentsLink" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_top" class="hover:text-white transition">Precious Moments & Service Stories</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-stone-500">
+                <p>Shravan Kumar Mother Father's Care Foundation (Mata Pita Sevarth Foundation). All Rights Reserved.</p>
+                <p>Service is our resolve, respect is our mission.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+        function setLanguage(langCode) {
+            var select = document.querySelector('select.goog-te-combo');
+            if (select) {
+                select.value = langCode;
+                select.dispatchEvent(new Event('change'));
+            } else {
+                showNotification("Translation service is initializing. Please select from the dropdown.", "info");
+            }
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script>
+        // REPLACE WITH YOUR DEPLOYED WEB APP URL
+        const API_URL = "https://script.google.com/macros/s/AKfycbxiKJymtVR4POrAB1g5knvjchQtwHDD_2De9O1yEfWwo6BPs1WEg3rb2WGeBnhjQmerSg/exec";
+
+        let adminPin = sessionStorage.getItem("sk_admin_pin") || "";
+        let cachedData = { moments: [], articles: [], inquiries: [], settings: {} };
+
+        function showNotification(message, type = "success") {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            const bgClass = type === "error" ? "bg-red-900 border-red-700 text-white" :
+                            type === "info" ? "bg-slate-800 border-slate-600 text-white" :
+                            "bg-emerald-900 border-emerald-700 text-white";
+            toast.className = `toast-item border ${bgClass} px-4 py-3.5 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-3`;
+            toast.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="text-white/70 hover:text-white font-bold text-lg leading-none">&times;</button>`;
+            container.appendChild(toast);
+            setTimeout(() => { if (toast.parentElement) toast.remove(); }, 5000);
+        }
+
+        function applyTheme(settings) {
+            if (!settings) return;
+            if (settings.primaryColor) document.documentElement.style.setProperty('--primary-color', settings.primaryColor);
+            if (settings.secondaryColor) document.documentElement.style.setProperty('--secondary-color', settings.secondaryColor);
+            if (settings.accentColor) document.documentElement.style.setProperty('--accent-color', settings.accentColor);
+            if (settings.homePageUrl) document.getElementById("footerHomeLink").href = settings.homePageUrl;
+            if (settings.aboutPageUrl) document.getElementById("footerAboutLink").href = settings.aboutPageUrl;
+            if (settings.galleryPageUrl) document.getElementById("footerMomentsLink").href = settings.galleryPageUrl;
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const pinVal = document.getElementById("pinInput").value.trim();
+            const btnText = document.getElementById("loginBtnText");
+            const spinner = document.getElementById("loginSpinner");
+
+            btnText.innerText = "Verifying...";
+            spinner.classList.remove("hidden");
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({ action: "verifyPin", pin: pinVal })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    adminPin = pinVal;
+                    sessionStorage.setItem("sk_admin_pin", pinVal);
+                    document.getElementById("loginSection").classList.add("hidden");
+                    document.getElementById("dashboardSection").classList.remove("hidden");
+                    showNotification("Welcome to the Foundation Control Center.");
+                    loadAllAdminData();
+                } else {
+                    showNotification(data.message || "Incorrect security PIN.", "error");
+                }
+            } catch (err) {
+                showNotification("Unable to connect to the server. Please verify the connection.", "error");
+            } finally {
+                btnText.innerText = "Unlock Control Center";
+                spinner.classList.add("hidden");
+            }
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem("sk_admin_pin");
+            adminPin = "";
+            document.getElementById("dashboardSection").classList.add("hidden");
+            document.getElementById("loginSection").classList.remove("hidden");
+            document.getElementById("pinInput").value = "";
+            showNotification("You have signed out safely.", "info");
+        }
+
+        function switchTab(tabName) {
+            ["moments", "articles", "inquiries", "settings"].forEach(t => {
+                document.getElementById("panel-" + t).classList.add("hidden");
+                const btn = document.getElementById("tab-" + t);
+                btn.className = "tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 transition";
+            });
+            document.getElementById("panel-" + tabName).classList.remove("hidden");
+            const activeBtn = document.getElementById("tab-" + tabName);
+            activeBtn.className = "tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-secondary text-white transition";
+        }
+
+        async function loadAllAdminData() {
+            try {
+                const res = await fetch(`${API_URL}?action=getAdminData&pin=${encodeURIComponent(adminPin)}`);
+                const data = await res.json();
+                if (!data.success) {
+                    showNotification(data.message || "Session expired.", "error");
+                    logoutAdmin();
+                    return;
+                }
+                cachedData = data;
+                applyTheme(data.settings);
+                renderAdminMoments();
+                renderAdminArticles();
+                renderAdminInquiries();
+                populateSettingsForm();
+            } catch (err) {
+                showNotification("Error loading foundation records.", "error");
+            }
+        }
+
+        function compressImage(file, maxWidth = 800, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        let w = img.width, h = img.height;
+                        if (w > maxWidth) { h *= maxWidth / w; w = maxWidth; }
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL("image/jpeg", quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function previewMomentFiles(e) {
+            const grid = document.getElementById("momentPreviewGrid");
+            grid.innerHTML = "";
+            Array.from(e.target.files).forEach(file => {
+                if (!file.type.startsWith("image/")) return;
+                const img = document.createElement("img");
+                img.src = URL.createObjectURL(file);
+                img.className = "w-14 h-14 object-cover rounded-xl border border-stone-300";
+                grid.appendChild(img);
+            });
+        }
+
+        async function uploadMoments() {
+            const files = document.getElementById("momentFiles").files;
+            const caption = document.getElementById("momentCaption").value.trim();
+            const category = document.getElementById("momentCategory").value;
+            const btn = document.getElementById("uploadMomentBtn");
+
+            if (!files.length) {
+                showNotification("Please select at least one photograph first.", "error");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Publishing...";
+            let uploaded = 0;
+
+            for (let i = 0; i < files.length; i++) {
+                try {
+                    const base64 = await compressImage(files[i], 850, 0.75);
+                    const res = await fetch(API_URL, {
+                        method: "POST",
+                        body: JSON.stringify({
+                            action: "addMoment",
+                            pin: adminPin,
+                            imageData: base64,
+                            caption: caption,
+                            category: category
+                        })
+                    });
+                    const d = await res.json();
+                    if (d.success) uploaded++;
+                } catch (err) {}
+            }
+
+            btn.disabled = false;
+            btn.innerText = "Publish Precious Moment";
+            document.getElementById("momentFiles").value = "";
+            document.getElementById("momentCaption").value = "";
+            document.getElementById("momentPreviewGrid").innerHTML = "";
+
+            if (uploaded > 0) {
+                showNotification(`${uploaded} precious moment(s) published successfully.`);
+                loadAllAdminData();
+            } else {
+                showNotification("Unable to upload photographs. Please try again.", "error");
+            }
+        }
+
+        function renderAdminMoments() {
+            const grid = document.getElementById("adminMomentsGrid");
+            if (!cachedData.moments.length) {
+                grid.innerHTML = `<p class="col-span-full text-xs text-stone-500 py-6 text-center">No moments published yet.</p>`;
+                return;
+            }
+            grid.innerHTML = cachedData.moments.map(m => `
+                <div class="border border-stone-200 rounded-2xl overflow-hidden bg-stone-50 flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-square bg-stone-200 overflow-hidden">
+                            <img src="${m.imageData}" alt="Moment" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-3 space-y-1">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-primary bg-primary/10 px-2 py-0.5 rounded">${m.category}</span>
+                            <p class="text-xs font-medium text-stone-800 line-clamp-2">${m.caption || "No caption added"}</p>
+                            <p class="text-[10px] text-stone-400">${m.timestamp}</p>
+                        </div>
+                    </div>
+                    <div class="p-3 pt-0 flex gap-2">
+                        <button onclick="openEditMoment('${m.id}')" class="w-1/2 py-1.5 rounded-lg bg-white border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100">Edit</button>
+                        <button onclick="confirmDelete('deleteMoment', '${m.id}')" class="w-1/2 py-1.5 rounded-lg bg-red-50 border border-red-200 text-xs font-bold text-red-700 hover:bg-red-100">Delete</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function openEditMoment(id) {
+            const item = cachedData.moments.find(m => m.id === id);
+            if (!item) return;
+            document.getElementById("editModalTitle").innerText = "Edit Precious Moment";
+            document.getElementById("editModalBody").innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Caption (Optional)</label>
+                        <input type="text" id="editMomCaption" value="${item.caption.replace(/"/g, '&quot;')}" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Category</label>
+                        <input type="text" id="editMomCategory" value="${item.category.replace(/"/g, '&quot;')}" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Replace Photograph (Optional)</label>
+                        <input type="file" id="editMomFile" accept="image/*" class="text-xs">
+                    </div>
+                    <button onclick="submitEditMoment('${item.id}')" class="w-full py-2.5 bg-secondary text-white text-xs font-bold rounded-xl">Save Changes</button>
+                </div>
+            `;
+            document.getElementById("editModal").classList.remove("hidden");
+        }
+
+        async function submitEditMoment(id) {
+            const caption = document.getElementById("editMomCaption").value.trim();
+            const category = document.getElementById("editMomCategory").value.trim();
+            const fileInput = document.getElementById("editMomFile");
+            let newBase64 = "";
+            if (fileInput.files.length > 0) {
+                newBase64 = await compressImage(fileInput.files[0], 850, 0.75);
+            }
+            closeEditModal();
+            showNotification("Updating moment...", "info");
+            const res = await fetch(API_URL, {
+                method: "POST",
+                body: JSON.stringify({ action: "editMoment", pin: adminPin, id, caption, category, imageData: newBase64 })
+            });
+            const d = await res.json();
+            if (d.success) {
+                showNotification(d.message);
+                loadAllAdminData();
+            } else {
+                showNotification(d.message, "error");
+            }
+        }
+
+        async function publishArticle(e) {
+            e.preventDefault();
+            const btn = document.getElementById("publishArtBtn");
+            btn.disabled = true;
+            btn.innerText = "Publishing Story...";
+
+            let imageData = "";
+            const fileInput = document.getElementById("artImage");
+            if (fileInput.files.length > 0) {
+                imageData = await compressImage(fileInput.files[0], 850, 0.75);
+            }
+
+            const payload = {
+                action: "addArticle",
+                pin: adminPin,
+                title: document.getElementById("artTitle").value.trim(),
+                subtitle: document.getElementById("artSubtitle").value.trim(),
+                author: document.getElementById("artAuthor").value.trim(),
+                content: document.getElementById("artContent").value.trim(),
+                imageData: imageData
+            };
+
+            const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(payload) });
+            const d = await res.json();
+
+            btn.disabled = false;
+            btn.innerText = "Publish Story";
+
+            if (d.success) {
+                showNotification(d.message);
+                e.target.reset();
+                loadAllAdminData();
+            } else {
+                showNotification(d.message, "error");
+            }
+        }
+
+        function renderAdminArticles() {
+            const list = document.getElementById("adminArticlesList");
+            if (!cachedData.articles.length) {
+                list.innerHTML = `<p class="text-xs text-stone-500 py-6 text-center">No stories published yet.</p>`;
+                return;
+            }
+            list.innerHTML = cachedData.articles.map(a => `
+                <div class="border border-stone-200 rounded-2xl p-4 bg-stone-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div class="space-y-1">
+                        <h4 class="text-base font-bold text-secondary">${a.title}</h4>
+                        <p class="text-xs text-stone-600 line-clamp-2">${a.content}</p>
+                        <p class="text-[11px] text-stone-400">By ${a.author} • ${a.timestamp}</p>
+                    </div>
+                    <div class="flex gap-2 flex-shrink-0">
+                        <button onclick="openEditArticle('${a.id}')" class="px-4 py-2 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100">Edit</button>
+                        <button onclick="confirmDelete('deleteArticle', '${a.id}')" class="px-4 py-2 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-700 hover:bg-red-100">Delete</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function openEditArticle(id) {
+            const art = cachedData.articles.find(a => a.id === id);
+            if (!art) return;
+            document.getElementById("editModalTitle").innerText = "Edit Story of Service";
+            document.getElementById("editModalBody").innerHTML = `
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Headline</label>
+                        <input type="text" id="editArtTitle" value="${art.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Subtitle</label>
+                        <input type="text" id="editArtSub" value="${art.subtitle.replace(/"/g, '&quot;')}" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Author</label>
+                        <input type="text" id="editArtAuthor" value="${art.author.replace(/"/g, '&quot;')}" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Content</label>
+                        <textarea id="editArtContent" rows="5" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">${art.content}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-600 mb-1">Replace Image (Optional)</label>
+                        <input type="file" id="editArtFile" accept="image/*" class="text-xs">
+                    </div>
+                    <button onclick="submitEditArticle('${art.id}')" class="w-full py-2.5 bg-secondary text-white text-xs font-bold rounded-xl">Update Story</button>
+                </div>
+            `;
+            document.getElementById("editModal").classList.remove("hidden");
+        }
+
+        async function submitEditArticle(id) {
+            const title = document.getElementById("editArtTitle").value.trim();
+            const subtitle = document.getElementById("editArtSub").value.trim();
+            const author = document.getElementById("editArtAuthor").value.trim();
+            const content = document.getElementById("editArtContent").value.trim();
+            const fileInput = document.getElementById("editArtFile");
+            let imageData = "";
+            if (fileInput.files.length > 0) {
+                imageData = await compressImage(fileInput.files[0], 850, 0.75);
+            }
+            closeEditModal();
+            showNotification("Updating story...", "info");
+            const res = await fetch(API_URL, {
+                method: "POST",
+                body: JSON.stringify({ action: "editArticle", pin: adminPin, id, title, subtitle, author, content, imageData })
+            });
+            const d = await res.json();
+            if (d.success) {
+                showNotification(d.message);
+                loadAllAdminData();
+            } else {
+                showNotification(d.message, "error");
+            }
+        }
+
+        function renderAdminInquiries() {
+            const container = document.getElementById("inquiriesContainer");
+            if (!cachedData.inquiries || !cachedData.inquiries.length) {
+                container.innerHTML = `<p class="text-xs text-stone-500 py-6 text-center">No supporter inquiries received yet.</p>`;
+                return;
+            }
+            container.innerHTML = cachedData.inquiries.map(inq => `
+                <div class="border border-stone-200 rounded-2xl p-5 bg-stone-50 space-y-3">
+                    <div class="flex flex-wrap justify-between items-start gap-2 border-b border-stone-200 pb-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase px-2.5 py-1 rounded-full bg-primary/10 text-primary">${inq.purpose}</span>
+                            <h4 class="text-base font-bold text-secondary mt-1.5">${inq.fullName} <span class="text-xs font-normal text-stone-500">(${inq.cityState})</span></h4>
+                            <p class="text-xs text-stone-600">Phone: <strong>${inq.phone}</strong> | Email: ${inq.email || "N/A"}</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[11px] text-stone-400 block">${inq.timestamp}</span>
+                            <select onchange="updateInqStatus('${inq.id}', this.value)" class="mt-1 text-xs font-bold px-2.5 py-1 rounded-lg border border-stone-300 bg-white">
+                                <option value="New" ${inq.status === "New" ? "selected" : ""}>Status: New</option>
+                                <option value="Contacted" ${inq.status === "Contacted" ? "selected" : ""}>Status: Contacted</option>
+                                <option value="Completed" ${inq.status === "Completed" ? "selected" : ""}>Status: Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-stone-700">
+                        <p><strong>Preferred Date:</strong> ${inq.eventDate}</p>
+                        <p><strong>Contribution / Guests Detail:</strong> ${inq.details}</p>
+                    </div>
+                    <p class="text-xs text-stone-700 bg-white p-3 rounded-xl border border-stone-200"><strong>Message:</strong> ${inq.message}</p>
+                    <div class="flex justify-end">
+                        <button onclick="confirmDelete('deleteInquiry', '${inq.id}')" class="text-xs font-bold text-red-600 hover:underline">Remove Record</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        async function updateInqStatus(id, status) {
+            const res = await fetch(API_URL, {
+                method: "POST",
+                body: JSON.stringify({ action: "updateInquiryStatus", pin: adminPin, id, status })
+            });
+            const d = await res.json();
+            if (d.success) showNotification("Inquiry status updated.");
+        }
+
+        function populateSettingsForm() {
+            const s = cachedData.settings || {};
+            if (s.primaryColor) document.getElementById("setPrimaryColor").value = s.primaryColor;
+            if (s.secondaryColor) document.getElementById("setSecondaryColor").value = s.secondaryColor;
+            if (s.accentColor) document.getElementById("setAccentColor").value = s.accentColor;
+            if (s.adminPin) document.getElementById("setAdminPin").value = s.adminPin;
+            if (s.galleryPageUrl) document.getElementById("setGalleryUrl").value = s.galleryPageUrl;
+            if (s.aboutPageUrl) document.getElementById("setAboutUrl").value = s.aboutPageUrl;
+            if (s.homePageUrl) document.getElementById("setHomeUrl").value = s.homePageUrl;
+        }
+
+        async function saveSystemSettings(e) {
+            e.preventDefault();
+            const btn = document.getElementById("saveSettingsBtn");
+            btn.disabled = true;
+            btn.innerText = "Saving Settings...";
+
+            const newSettings = {
+                primaryColor: document.getElementById("setPrimaryColor").value,
+                secondaryColor: document.getElementById("setSecondaryColor").value,
+                accentColor: document.getElementById("setAccentColor").value,
+                adminPin: document.getElementById("setAdminPin").value.trim(),
+                galleryPageUrl: document.getElementById("setGalleryUrl").value.trim(),
+                aboutPageUrl: document.getElementById("setAboutUrl").value.trim(),
+                homePageUrl: document.getElementById("setHomeUrl").value.trim()
+            };
+
+            const res = await fetch(API_URL, {
+                method: "POST",
+                body: JSON.stringify({ action: "updateSettings", pin: adminPin, settings: newSettings })
+            });
+            const d = await res.json();
+            btn.disabled = false;
+            btn.innerText = "Save All Settings";
+
+            if (d.success) {
+                adminPin = newSettings.adminPin;
+                sessionStorage.setItem("sk_admin_pin", adminPin);
+                applyTheme(newSettings);
+                showNotification(d.message);
+            } else {
+                showNotification(d.message, "error");
+            }
+        }
+
+        function closeEditModal() {
+            document.getElementById("editModal").classList.add("hidden");
+        }
+
+        function confirmDelete(actionName, id) {
+            const modal = document.getElementById("confirmModal");
+            const btn = document.getElementById("confirmActionBtn");
+            modal.classList.remove("hidden");
+            btn.onclick = async () => {
+                closeConfirmModal();
+                showNotification("Removing record...", "info");
+                const res = await fetch(API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({ action: actionName, pin: adminPin, id })
+                });
+                const d = await res.json();
+                if (d.success) {
+                    showNotification(d.message);
+                    loadAllAdminData();
+                } else {
+                    showNotification(d.message, "error");
+                }
+            };
+        }
+
+        function closeConfirmModal() {
+            document.getElementById("confirmModal").classList.add("hidden");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (adminPin) {
+                document.getElementById("loginSection").classList.add("hidden");
+                document.getElementById("dashboardSection").classList.remove("hidden");
+                loadAllAdminData();
+            }
+        });
+    </script>
+</body>
+</html>
