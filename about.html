@@ -8,18 +8,23 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #8B1A1A;
-            --secondary-color: #142B4D;
-            --accent-color: #C58B2A;
+            --primary-color: #7A1515;
+            --secondary-color: #10243E;
+            --accent-color: #B87D24;
+            --bg-cream: #FBF9F5;
+        }
+        * {
+            box-sizing: border-box;
         }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #FAF7F2;
+            background-color: var(--bg-cream);
             color: #1E293B;
+            margin: 0;
             overflow-x: hidden;
         }
-        .font-serif-heading {
-            font-family: 'Cormorant Garamond', serif;
+        .font-serif-display {
+            font-family: 'Cormorant Garamond', Georgia, serif;
         }
         .bg-primary { background-color: var(--primary-color); }
         .text-primary { color: var(--primary-color); }
@@ -29,7 +34,7 @@
 
         .reveal-up {
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateY(28px);
             transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal-up.visible {
@@ -37,16 +42,32 @@
             transform: translateY(0);
         }
 
+        .goog-te-banner-frame.skiptranslate { display: none !important; }
+        body { top: 0px !important; }
+        .goog-logo-link, .goog-te-gadget span { display: none !important; }
+        .goog-te-gadget { color: transparent !important; font-size: 0 !important; }
+        .goog-te-combo {
+            background-color: #1E293B !important;
+            color: #F8FAFC !important;
+            border: 1px solid #334155 !important;
+            border-radius: 8px !important;
+            padding: 4px 8px !important;
+            font-size: 12px !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            outline: none !important;
+            cursor: pointer !important;
+        }
+
         #toastContainer {
             position: fixed;
-            top: 20px;
-            right: 20px;
+            bottom: 24px;
+            right: 24px;
             z-index: 9999;
             display: flex;
             flex-direction: column;
             gap: 10px;
             max-width: 360px;
-            width: calc(100% - 40px);
+            width: calc(100% - 48px);
         }
     </style>
 </head>
@@ -55,27 +76,30 @@
     <div id="toastContainer"></div>
 
     <!-- Top Language & Heritage Bar -->
-    <div class="bg-[#111827] text-stone-200 border-b border-stone-800 py-2 px-4 text-xs">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <span class="font-medium tracking-wide text-amber-300/90 uppercase">Mata Pita Sevarth Foundation</span>
+    <div class="bg-[#0F172A] text-stone-300 border-b border-stone-800 px-4 py-2">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
-                <span class="text-stone-400">Read in:</span>
-                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition">English</button>
-                <button onclick="setLanguage('hi')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white font-semibold transition">Hindi</button>
-                <div id="google_translate_element" class="inline-block"></div>
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span class="tracking-widest uppercase font-semibold text-stone-300">Mata Pita Sevarth Foundation</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-stone-400 hidden sm:inline">Language:</span>
+                <button onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white font-semibold transition">English</button>
+                <button onclick="setLanguage('hi')" class="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white font-semibold transition">Hindi</button>
+                <div id="google_translate_element" class="inline-flex items-center"></div>
             </div>
         </div>
     </div>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
 
         <!-- 1. HERO HEADER -->
         <header class="reveal-up text-center bg-white border border-amber-200/80 rounded-3xl p-8 sm:p-12 shadow-sm space-y-3">
             <span class="inline-block bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold uppercase px-4 py-1.5 rounded-full tracking-widest">
                 About Our Humanitarian Journey
             </span>
-            <h1 class="font-serif-heading text-4xl sm:text-6xl font-bold text-primary uppercase tracking-tight">
-                Our Story & Sacred Purpose
+            <h1 class="font-serif-display text-4xl sm:text-6xl font-bold text-primary uppercase tracking-tight">
+                Our Story &amp; Sacred Purpose
             </h1>
             <h2 class="text-lg sm:text-2xl font-extrabold text-secondary uppercase tracking-wide">
                 Shravan Kumar Mother Father's Care Foundation
@@ -85,14 +109,14 @@
             </p>
         </header>
 
-        <!-- 2. THE SPIRIT OF SHRAVAN KUMAR (Clear Inspiration Statement) -->
+        <!-- 2. THE SPIRIT OF SHRAVAN KUMAR -->
         <section class="reveal-up bg-white border border-stone-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-5 bg-[#FAF7F2] border border-amber-200 rounded-3xl p-6 sm:p-8 text-center space-y-4">
-                    <div class="w-16 h-16 rounded-2xl bg-primary text-amber-200 font-serif-heading text-3xl font-bold flex items-center justify-center mx-auto shadow">
+                <div class="lg:col-span-5 bg-[#FBF9F5] border border-amber-200 rounded-3xl p-6 sm:p-8 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-primary text-amber-200 font-serif-display text-3xl font-bold flex items-center justify-center mx-auto shadow">
                         SK
                     </div>
-                    <h3 class="font-serif-heading text-2xl sm:text-3xl font-bold text-secondary">
+                    <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-secondary">
                         Inspired by Shravan Kumar
                     </h3>
                     <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
@@ -105,7 +129,7 @@
 
                 <div class="lg:col-span-7 space-y-4">
                     <span class="text-xs font-bold uppercase tracking-wider text-primary">Why We Began</span>
-                    <h3 class="font-serif-heading text-3xl sm:text-4xl font-bold text-secondary leading-tight">
+                    <h3 class="font-serif-display text-3xl sm:text-4xl font-bold text-secondary leading-tight">
                         Restoring Dignity, Shelter, and Emotional Warmth to Forgotten Parents
                     </h3>
                     <p class="text-xs sm:text-base text-stone-600 leading-relaxed">
@@ -122,7 +146,7 @@
         <section class="reveal-up grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-secondary text-white rounded-3xl p-8 shadow-md space-y-3 border border-white/10">
                 <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Our Daily Commitment</span>
-                <h3 class="font-serif-heading text-3xl font-bold">Our Mission</h3>
+                <h3 class="font-serif-display text-3xl font-bold">Our Mission</h3>
                 <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">
                     To rescue, shelter, and care for neglected elderly parents with complete medical support, nutritious food, and emotional affection—while simultaneously protecting youth from addiction and instilling lifelong respect for elders and the nation.
                 </p>
@@ -130,7 +154,7 @@
 
             <div class="bg-primary text-white rounded-3xl p-8 shadow-md space-y-3 border border-white/10">
                 <span class="text-xs font-bold uppercase tracking-widest text-amber-200">Our Long-Term Dream</span>
-                <h3 class="font-serif-heading text-3xl font-bold">Our Vision</h3>
+                <h3 class="font-serif-display text-3xl font-bold">Our Vision</h3>
                 <p class="text-xs sm:text-sm text-amber-50 leading-relaxed">
                     To build a compassionate, morally awakened India where every senior citizen lives with security and honor, every child grows up rooted in family values and education, and selfless service becomes a shared way of life.
                 </p>
@@ -141,32 +165,32 @@
         <section class="reveal-up bg-white border border-amber-200/80 rounded-3xl p-6 sm:p-10 shadow-sm space-y-8">
             <div class="text-center max-w-3xl mx-auto space-y-2">
                 <span class="text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-4 py-1 rounded-full">The Joy of Selfless Seva</span>
-                <h2 class="font-serif-heading text-3xl sm:text-4xl font-bold text-secondary">What You Gain by Serving & Supporting</h2>
+                <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-secondary">What You Gain by Serving &amp; Supporting</h2>
                 <p class="text-xs sm:text-sm text-stone-600">
                     When you extend your hand to support an elderly parent or an underprivileged child, the impact returns to your life in profound ways.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="bg-[#FAF7F2] border border-stone-200 rounded-2xl p-5 space-y-2">
+                <div class="bg-[#FBF9F5] border border-stone-200 rounded-2xl p-5 space-y-2">
                     <h4 class="text-base font-extrabold text-primary">1. Heartfelt Blessings</h4>
                     <p class="text-xs text-stone-600 leading-relaxed">
                         The genuine prayers of a mother or father whose pain you eased carry spiritual grace and protection for your family.
                     </p>
                 </div>
-                <div class="bg-[#FAF7F2] border border-stone-200 rounded-2xl p-5 space-y-2">
+                <div class="bg-[#FBF9F5] border border-stone-200 rounded-2xl p-5 space-y-2">
                     <h4 class="text-base font-extrabold text-secondary">2. Deep Inner Peace</h4>
                     <p class="text-xs text-stone-600 leading-relaxed">
                         Sharing meals, medicines, or time with elders brings a quiet, lasting satisfaction that material achievements rarely provide.
                     </p>
                 </div>
-                <div class="bg-[#FAF7F2] border border-stone-200 rounded-2xl p-5 space-y-2">
+                <div class="bg-[#FBF9F5] border border-stone-200 rounded-2xl p-5 space-y-2">
                     <h4 class="text-base font-extrabold text-amber-800">3. Living Example for Children</h4>
                     <p class="text-xs text-stone-600 leading-relaxed">
                         When your children witness you honoring and helping senior citizens, they naturally learn compassion and family values.
                     </p>
                 </div>
-                <div class="bg-[#FAF7F2] border border-stone-200 rounded-2xl p-5 space-y-2">
+                <div class="bg-[#FBF9F5] border border-stone-200 rounded-2xl p-5 space-y-2">
                     <h4 class="text-base font-extrabold text-emerald-800">4. Meaningful Celebrations</h4>
                     <p class="text-xs text-stone-600 leading-relaxed">
                         Hosting a birthday, anniversary, or memorial feast at our care center turns personal milestones into shared joy for dozens of elders.
@@ -179,7 +203,7 @@
         <section id="connectFormSection" class="reveal-up bg-white border-2 border-amber-300/70 rounded-3xl p-6 sm:p-10 shadow-lg space-y-6">
             <div class="text-center max-w-2xl mx-auto space-y-2">
                 <span class="text-xs font-bold uppercase tracking-widest text-white bg-primary px-4 py-1.5 rounded-full">Single Window Connect</span>
-                <h2 class="font-serif-heading text-3xl sm:text-4xl font-bold text-secondary">Connect, Celebrate, Contribute or Seek Help</h2>
+                <h2 class="font-serif-display text-3xl sm:text-4xl font-bold text-secondary">Connect, Celebrate, Contribute or Seek Help</h2>
                 <p class="text-xs sm:text-sm text-stone-600">
                     Whether you wish to confirm a donation, organize a family celebration or memorial meal with our elders, volunteer, or inform us about an elderly person needing care, please complete this single form below.
                 </p>
@@ -190,12 +214,12 @@
                     <div>
                         <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">Your Full Name *</label>
                         <input type="text" id="fName" required placeholder="Enter your complete name"
-                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7A1515]">
                     </div>
                     <div>
                         <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">Mobile / WhatsApp Number *</label>
                         <input type="tel" id="fPhone" required placeholder="Enter 10-digit mobile number"
-                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7A1515]">
                     </div>
                 </div>
 
@@ -203,12 +227,12 @@
                     <div>
                         <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">Email Address (Optional)</label>
                         <input type="email" id="fEmail" placeholder="For receipt or written updates"
-                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7A1515]">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">City & State *</label>
+                        <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">City &amp; State *</label>
                         <input type="text" id="fCity" required placeholder="Example: New Delhi, Delhi"
-                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7A1515]">
                     </div>
                 </div>
 
@@ -216,8 +240,8 @@
                     <div class="sm:col-span-1">
                         <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">How Would You Like to Connect? *</label>
                         <select id="fPurpose" required
-                                class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
-                            <option value="Donation & Receipt Confirmation">Donation & Receipt Confirmation</option>
+                                class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7A1515]">
+                            <option value="Donation & Receipt Confirmation">Donation &amp; Receipt Confirmation</option>
                             <option value="Organize a Function / Birthday / Memorial Meal">Organize a Function / Birthday / Memorial Meal</option>
                             <option value="Sponsor Medicines / Ration / Winter Kit">Sponsor Medicines / Ration / Winter Kit</option>
                             <option value="Report an Elderly Parent Needing Care">Report an Elderly Parent Needing Care</option>
@@ -228,19 +252,19 @@
                     <div>
                         <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">Preferred Date (If Event / Visit)</label>
                         <input type="date" id="fDate"
-                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7A1515]">
                     </div>
                     <div>
                         <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">Donation Ref / Expected Guests</label>
                         <input type="text" id="fDetails" placeholder="e.g. UTR No. or 25 Elders Meal"
-                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]">
+                               class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7A1515]">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold uppercase text-stone-700 mb-1.5">Your Message, Event Details, or Assistance Request *</label>
                     <textarea id="fMessage" rows="4" required placeholder="Please share details about the occasion you wish to celebrate, your contribution, or how our team can assist..."
-                              class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8B1A1A]"></textarea>
+                              class="w-full px-4 py-3 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7A1515]"></textarea>
                 </div>
 
                 <div class="text-center pt-2">
@@ -255,34 +279,34 @@
     </div>
 
     <!-- DARK UNIFIED FOOTER -->
-    <footer class="bg-[#111827] text-stone-300 border-t border-stone-800 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-stone-800 pb-8">
+    <footer class="bg-[#0F172A] text-stone-300 border-t border-stone-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 border-b border-stone-800 pb-10">
                 <div class="space-y-3">
-                    <h3 class="font-serif-heading text-2xl font-bold text-white">Shravan Kumar Mother Father's Care Foundation</h3>
+                    <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-white">Shravan Kumar Mother Father's Care Foundation</h3>
                     <p class="text-xs text-stone-400 leading-relaxed">
-                        Inspired by the timeless devotion of Shravan Kumar. Dedicated to serving neglected elderly parents, nurturing moral values in youth, and building a compassionate society.
+                        Inspired by the timeless devotion of Shravan Kumar. Dedicated to providing shelter, healthcare, and dignity to neglected elderly parents while nurturing moral values in youth.
                     </p>
                 </div>
-                <div class="space-y-3">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Direct Bank Contribution</h4>
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-amber-400">Direct Bank Contribution</h4>
                     <p class="text-xs text-stone-300">Account Name: <strong class="text-white">SHRAVAN KUMAR MOTHER FATHER'S CARE FOUNDATION</strong></p>
-                    <p class="text-xs text-stone-300">Bank: <strong class="text-white">The Karur Vysya Bank Limited</strong></p>
+                    <p class="text-xs text-stone-300">Bank: <strong class="text-white">The Karur Vysya Bank Limited (New Delhi)</strong></p>
                     <p class="text-xs text-stone-300">A/c No.: <strong class="text-white font-mono">4102054000002331</strong> | IFSC: <strong class="text-white font-mono">KVBL0004102</strong></p>
                     <p class="text-xs text-stone-300">UPI ID: <strong class="text-amber-300 font-mono">mswstatic.1450091826008008@kvbupi</strong></p>
                 </div>
-                <div class="space-y-3">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Quick Navigation</h4>
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-amber-400">Foundation Pages</h4>
                     <ul class="space-y-2 text-xs">
-                        <li><a id="footerHomeLink" href="https://sites.google.com/view/shravan-kumar-foundation/home" target="_top" class="hover:text-white transition">Home & Objectives</a></li>
-                        <li><a id="footerAboutLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_top" class="hover:text-white transition">Our Story, Impact & Inquiry Form</a></li>
-                        <li><a id="footerMomentsLink" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_top" class="hover:text-white transition">Precious Moments & Service Stories</a></li>
+                        <li><a id="footerHomeLink" href="https://sites.google.com/view/shravan-kumar-foundation/home" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Home &amp; Ten Pillars of Seva</a></li>
+                        <li><a id="footerAboutLink" href="https://sites.google.com/view/shravan-kumar-foundation/about" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Our Story, Impact &amp; Inquiry Form</a></li>
+                        <li><a id="footerMomentsLink" href="https://sites.google.com/view/shravan-kumar-foundation/moments" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Precious Moments &amp; Service Stories</a></li>
                     </ul>
                 </div>
             </div>
             <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-stone-500">
                 <p>Shravan Kumar Mother Father's Care Foundation (Mata Pita Sevarth Foundation). All Rights Reserved.</p>
-                <p>Service is our resolve, respect is our mission.</p>
+                <p class="text-stone-400">Service is our resolve, respect is our mission.</p>
             </div>
         </div>
     </footer>
@@ -301,7 +325,7 @@
                 select.value = langCode;
                 select.dispatchEvent(new Event('change'));
             } else {
-                showNotification("Translation menu is initializing. Please choose from the dropdown.", "info");
+                showNotification("Language selector is ready. Choose your preferred language from the dropdown.", "info");
             }
         }
     </script>
